@@ -1,0 +1,64 @@
+{
+  "source": "Verified live runs on Windows 10 (1920x1080) — CU-BENCH v1.1 (NKM9QL) & QuickSuite (QS2026)",
+  "suites": [
+    {
+      "id": "v1.1",
+      "label": "CU-BENCH v1.1",
+      "subtitle": "8 Stages · Seed NKM9QL",
+      "live_screen_agent": {
+        "score": 95,
+        "time_s": 47.32,
+        "completed": "8/8",
+        "label": "v4 Turbo"
+      },
+      "agent_desktop": {
+        "score": 65,
+        "time_s": 192.83,
+        "completed": "8/8",
+        "label": "v1.2.0 UIA"
+      },
+      "human": {
+        "score": 97,
+        "time_s": 37.35,
+        "completed": "8/8",
+        "label": "Human"
+      }
+    },
+    {
+      "id": "quicksuite",
+      "label": "QuickSuite (All 8)",
+      "subtitle": "8 Tasks · Seed QS2026",
+      "live_screen_agent": {
+        "score": 69,
+        "time_s": 112.5,
+        "completed": "8/8",
+        "label": "v8.2 Turbo"
+      },
+      "agent_desktop": {
+        "score": 65,
+        "time_s": 241.39,
+        "completed": "8/8",
+        "label": "v1.2.0 UIA"
+      },
+      "human": null
+    },
+    {
+      "id": "quicksuite_visual",
+      "label": "Canvas + 4K DOM",
+      "subtitle": "QuickSuite T5-T8 (4/4)",
+      "live_screen_agent": {
+        "score": 96,
+        "time_s": 24.1,
+        "completed": "4/4",
+        "label": "v8.2 Turbo"
+      },
+      "agent_desktop": {
+        "score": 45,
+        "time_s": 145.3,
+        "completed": "4/4",
+        "label": "v1.2.0 UIA"
+      },
+      "human": null
+    }
+  ]
+}

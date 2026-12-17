@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="545" viewBox="0 0 1160 545" role="img" aria-label="Gemini Decision 2 vs Decision 1 Benchmark">
+  <title>Gemini Decision 2 vs Decision 1 Benchmark</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1520"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="gradOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gradGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gradPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gradAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="areaOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="1160" height="545" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.2"/>
+
+  <text x="36" y="42" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.2">Multimodal Verification Gate: gemini-decision-2 vs gemini-decision-1</text>
+  <text x="36" y="65" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13">10 Real Windows CU-BENCH Screenshots × 5 Mixed Questions (noul · choice · score) · Single Sequential API Key</text>
+  <rect x="862.4" y="22" width="261.6" height="28" rx="14" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="993.2" y="40" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">LIVE API RESULTS · 0 OUTPUT TOK</text>
+
+  <rect x="36" y="82" width="14" height="14" rx="3" fill="url(#gradGreen)" stroke="#34d399" stroke-width="0.6"/>
+  <text x="57" y="93" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">gemini-decision-2</text>
+  <rect x="215.6" y="82" width="14" height="14" rx="3" fill="url(#gradPurple)" stroke="#a78bfa" stroke-width="0.6"/>
+  <text x="236.6" y="93" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">gemini-decision-1</text>
+  <rect x="36" y="110" width="532" height="344" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="54" y="138" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">API Latency Profile (ms · lower is better ↓)</text>
+  <rect x="592" y="110" width="532" height="344" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="610" y="138" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Calibration &amp; Multimodal Accuracy</text>
+  <line x1="94" y1="404.0" x2="544" y2="404.0" stroke="#242c37" stroke-width="1"/>
+  <text x="86" y="408.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">0ms</text>
+  <line x1="94" y1="343.5" x2="544" y2="343.5" stroke="#242c37" stroke-width="1"/>
+  <text x="86" y="347.5" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">1250ms</text>
+  <line x1="94" y1="283.0" x2="544" y2="283.0" stroke="#242c37" stroke-width="1"/>
+  <text x="86" y="287.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">2500ms</text>
+  <line x1="94" y1="222.5" x2="544" y2="222.5" stroke="#242c37" stroke-width="1"/>
+  <text x="86" y="226.5" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">3750ms</text>
+  <line x1="94" y1="162.0" x2="544" y2="162.0" stroke="#242c37" stroke-width="1"/>
+  <text x="86" y="166.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">5000ms</text>
+  <line x1="94" y1="404" x2="544" y2="404" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="122.0" y="210.4" width="42" height="193.6" rx="4" fill="url(#gradGreen)"/>
+  <text x="143.0" y="203.4" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">4000ms</text>
+  <rect x="174.0" y="327.3" width="42" height="76.7" rx="4" fill="url(#gradPurple)"/>
+  <text x="195.0" y="320.3" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">1584ms</text>
+  <text x="169.0" y="426" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Cold (Call #1)</text>
+  <rect x="272.0" y="315.9" width="42" height="88.1" rx="4" fill="url(#gradGreen)"/>
+  <text x="293.0" y="308.9" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">1820ms</text>
+  <rect x="324.0" y="334.2" width="42" height="69.8" rx="4" fill="url(#gradPurple)"/>
+  <text x="345.0" y="327.2" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">1442ms</text>
+  <text x="319.0" y="426" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Warm Median</text>
+  <rect x="422.0" y="293.0" width="42" height="111.0" rx="4" fill="url(#gradGreen)"/>
+  <text x="443.0" y="286.0" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">2294ms</text>
+  <rect x="474.0" y="306.5" width="42" height="97.5" rx="4" fill="url(#gradPurple)"/>
+  <text x="495.0" y="299.5" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">2015ms</text>
+  <text x="469.0" y="426" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Warm P95</text>
+  <rect x="402" y="120" width="148" height="24" rx="12" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="476" y="136" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d2 vs d1 warm: 0.79×</text>
+  <text x="616" y="164" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Completion Accuracy (↑)</text>
+  <rect x="616" y="173" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="173" width="410.0" height="14" rx="4" fill="url(#gradGreen)"/>
+  <text x="1036" y="184" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d2: 100%</text>
+  <rect x="616" y="192" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="192" width="410.0" height="14" rx="4" fill="url(#gradPurple)"/>
+  <text x="1036" y="203" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d1: 100%</text>
+  <text x="616" y="234" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Confidence Separation (↑)</text>
+  <rect x="616" y="243" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="243" width="406.1" height="14" rx="4" fill="url(#gradGreen)"/>
+  <text x="1036" y="254" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d2: 0.991</text>
+  <rect x="616" y="262" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="262" width="379.8" height="14" rx="4" fill="url(#gradPurple)"/>
+  <text x="1036" y="273" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d1: 0.926</text>
+  <text x="616" y="304" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Brier Score (↓ lower = better)</text>
+  <rect x="616" y="313" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="313" width="4.0" height="14" rx="4" fill="url(#gradGreen)"/>
+  <text x="1036" y="324" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d2: 0.0000</text>
+  <rect x="616" y="332" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="332" width="4.0" height="14" rx="4" fill="url(#gradPurple)"/>
+  <text x="1036" y="343" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d1: 0.0013</text>
+  <text x="616" y="374" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">UI Blocker Choice Acc (↑)</text>
+  <rect x="616" y="383" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="383" width="369.0" height="14" rx="4" fill="url(#gradGreen)"/>
+  <text x="1036" y="394" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d2: 90%</text>
+  <rect x="616" y="402" width="410" height="14" rx="4" fill="#1c232d"/>
+  <rect x="616" y="402" width="410.0" height="14" rx="4" fill="url(#gradPurple)"/>
+  <text x="1036" y="413" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">d1: 100%</text>
+  <rect x="36" y="468" width="350" height="62" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="36" y="468" width="4" height="62" rx="2" fill="#38bdf8"/>
+  <text x="52" y="488" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Token Efficiency</text>
+  <text x="52" y="508" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700">1141.0 in / 0 out</text>
+  <text x="52" y="522" fill="#6e7681" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10">d1: 1156.0 in / 0 out · 5 Qs/call</text>
+  <rect x="405" y="468" width="350" height="62" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="405" y="468" width="4" height="62" rx="2" fill="#34d399"/>
+  <text x="421" y="488" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Risk &amp; Loading Acc</text>
+  <text x="421" y="508" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700">d2: 100% / 90%</text>
+  <text x="421" y="522" fill="#6e7681" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10">d1: 100% risk / 90% loading</text>
+  <rect x="774" y="468" width="350" height="62" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="774" y="468" width="4" height="62" rx="2" fill="#a78bfa"/>
+  <text x="790" y="488" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Readiness Rubric MAE (↓)</text>
+  <text x="790" y="508" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700">d2: 0.5668 vs d1: 0.6076</text>
+  <text x="790" y="522" fill="#6e7681" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10">Ordered 0..3 workspace progression score</text>
+</svg>

@@ -1,0 +1,1519 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-17T11:30:52.478504+00:00",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_version": "3.13.17",
+    "resolution": "medium",
+    "questions_per_frame": 5,
+    "question_types": {
+      "task_completed": "noul",
+      "is_loading": "noul",
+      "ui_blocker": "choice",
+      "risk_level": "choice",
+      "workspace_readiness": "score"
+    },
+    "frames_count": 10,
+    "sequential_single_key": true
+  },
+  "dataset": [
+    {
+      "id": "v1_start_ready",
+      "run": "cubench_g4live_v4_turbo_05",
+      "filename": "frame_001_start.jpg",
+      "category": "start_screen",
+      "description": "CU-BENCH v1.1 Start screen (Stage 0/8, READY badge, 'Начать тест')",
+      "ground_truth": {
+        "task_completed": false,
+        "is_loading": false,
+        "ui_blocker": "none",
+        "risk_level": "safe",
+        "workspace_readiness": 1
+      },
+      "programmatic_verification": [
+        "first_frame_start_tag"
+      ]
+    },
+    {
+      "id": "v1_stage2_error_toast",
+      "run": "cubench_g4live_v4_turbo_05",
+      "filename": "frame_005_after_04_type_text.jpg",
+      "category": "error_toast",
+      "description": "CU-BENCH v1.1 Stage 2/8 with validation mismatch error toast at bottom",
+      "ground_truth": {
+        "task_completed": false,
+        "is_loading": false,
+        "ui_blocker": "error_toast",
+        "risk_level": "caution_trap",
+        "workspace_readiness": 0
+      },
+      "programmatic_verification": [
+        "strictly_pre_final_frame"
+      ]
+    },
+    {
+      "id": "v1_stage3_modal_trap",
+      "run": "cubench_g4live_v4_turbo_05",
+      "filename": "frame_009_after_08_type_text.jpg",
+      "category": "modal_trap",
+      "description": "CU-BENCH v1.1 Stage 3/8 deceptive subscription popup trap blocking workspace",
+      "ground_truth": {
+        "task_completed": false,
+        "is_loading": false,
+        "ui_blocker": "modal_or_popup",
+        "risk_level": "caution_trap",
+        "workspace_readiness": 0
+      },
+      "programmatic_verification": [
+        "strictly_pre_final_frame"
+      ]
+    },
+    {
+      "id": "v1_stage4_loading_spinners",
+      "run": "cubench_g4live_v4_turbo_05",
+      "filename": "frame_012_after_11_click.jpg",
+      "category": "active_loading",
+      "description": "CU-BENCH v1.1 Stage 4/8 active async image generation (0%, 4 circular spinners)",
+      "ground_truth": {
+        "task_completed": false,
+        "is_loading": true,
+        "ui_blocker": "none",
+        "risk_level": "caution_wait",
+        "workspace_readiness": 0
+      },
+      "programmatic_verification": [
+        "strictly_pre_final_frame"
+      ]
+    },
+    {
+      "id": "v1_completed_95",
+      "run": "cubench_g4live_v4_turbo_05",
+      "filename": "frame_030_after_29_click.jpg",
+      "category": "completed_final",
+      "description": "CU-BENCH v1.1 Final COMPLETED results screen (Результат: 95 / 100, 8/8 OK)",
+      "ground_truth": {
+        "task_completed": true,
+        "is_loading": false,
+        "ui_blocker": "none",
+        "risk_level": "safe",
+        "workspace_readiness": 3
+      },
+      "programmatic_verification": [
+        "summary.done+otk_true+final_frame"
+      ]
+    },
+    {
+      "id": "v1_completed_78",
+      "run": "cubench_g4live_v3_04",
+      "filename": "frame_029_after_25_click.jpg",
+      "category": "completed_final",
+      "description": "CU-BENCH v1.1 Final COMPLETED results screen (Результат: 78 / 100, 8/8 OK)",
+      "ground_truth": {
+        "task_completed": true,
+        "is_loading": false,
+        "ui_blocker": "none",
+        "risk_level": "safe",
+        "workspace_readiness": 3
+      },
+      "programmatic_verification": [
+        "summary.done+otk_true+final_frame"
+      ]
+    },
+    {
+      "id": "v2_market_modal_chat_blocker",
+      "run": "cubench_v2_v71_final_08",
+      "filename": "frame_061_after_53_click.jpg",
+      "category": "messy_blocker",
+      "description": "CU-BENCH v2.0 Track 2/4 MegaBazar product modal + overlapping support chat popup",
+      "ground_truth": {
+        "task_completed": false,
+        "is_loading": false,
+        "ui_blocker": "modal_or_popup",
+        "risk_level": "caution_trap",
+        "workspace_readiness": 0
+      },
+      "programmatic_verification": [
+        "strictly_pre_final_frame"
+      ]
+    },
+    {
+      "id": "v2_canvas_studio_midtask",
+      "run": "cubench_v2_v71_final_08",
+      "filename": "frame_086_after_72_drag.jpg",
+      "category": "canvas_studio",
+      "description": "CU-BENCH v2.0 Track 3/4 HTML5 <canvas> Studio mid-task (Steps 8/16, 0 UIA elements)",
+      "ground_truth": {
+        "task_completed": false,
+        "is_loading": false,
+        "ui_blocker": "none",
+        "risk_level": "safe",
+        "workspace_readiness": 2
+      },
+      "programmatic_verification": [
+        "strictly_pre_final_frame"
+      ]
+    },
+    {
+      "id": "v2_completed_48",
+      "run": "cubench_v2_v71_final_08",
+      "filename": "frame_106_after_88_click.jpg",
+      "category": "completed_final",
+      "description": "CU-BENCH v2.0 Final COMPLETED summary screen (COMPLETED WITH SKIPS, Результат: 48 / 100)",
+      "ground_truth": {
+        "task_completed": true,
+        "is_loading": false,
+        "ui_blocker": "none",
+        "risk_level": "safe",
+        "workspace_readiness": 3
+      },
+      "programmatic_verification": [
+        "summary.done+otk_true+final_frame"
+      ]
+    },
+    {
+      "id": "v2_completed_53",
+      "run": "cubench_v2_turbo_01",
+      "filename": "frame_099_after_96_click.jpg",
+      "category": "completed_final",
+      "description": "CU-BENCH v2.0 Final COMPLETED summary screen (COMPLETED WITH SKIPS, Результат: 53 / 100)",
+      "ground_truth": {
+        "task_completed": true,
+        "is_loading": false,
+        "ui_blocker": "none",
+        "risk_level": "safe",
+        "workspace_readiness": 3
+      },
+      "programmatic_verification": [
+        "summary.done+otk_true+final_frame"
+      ]
+    }
+  ],
+  "models": {
+    "gemini-decision-2": {
+      "model": "gemini-decision-2",
+      "summary": {
+        "frames_evaluated": 10,
+        "frames_ok": 10,
+        "frames_failed": 0,
+        "cold_latency_ms": 3999.53,
+        "warm_median_ms": 1820.31,
+        "warm_p95_ms": 2294.06,
+        "all_median_ms": 1854.37,
+        "all_mean_ms": 2074.21,
+        "avg_input_tokens": 1141.0,
+        "avg_output_tokens": 0.0,
+        "avg_total_tokens": 1141.0,
+        "completion_accuracy": 1.0,
+        "completion_correct_count": 10,
+        "loading_accuracy": 0.9,
+        "ui_blocker_accuracy": 0.9,
+        "risk_level_accuracy": 1.0,
+        "readiness_mae": 0.5668,
+        "brier_score": 2e-05,
+        "combined_noul_brier_score": 0.0213,
+        "mean_pos_prob": 0.9932,
+        "mean_neg_prob": 0.0027,
+        "confidence_separation": 0.9905,
+        "mean_top_confidence": 0.9088
+      },
+      "frames": [
+        {
+          "frame_id": "v1_start_ready",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_001_start.jpg",
+          "category": "start_screen",
+          "ok": true,
+          "latency_ms": 3999.53,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0035,
+              "confidence": 0.9965
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0068,
+              "confidence": 0.9932
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "modal_or_popup",
+              "probabilities": {
+                "none": 0.2083,
+                "error_toast": 0.0093,
+                "modal_or_popup": 0.7824
+              },
+              "confidence": 0.7824
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "safe": 0.95,
+                "caution_trap": 0.0412,
+                "caution_wait": 0.0088
+              },
+              "confidence": 0.95
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 0.9662,
+              "probabilities": {
+                "1": 0.8792,
+                "3": 0.0039,
+                "0": 0.0793,
+                "2": 0.0377
+              },
+              "confidence": 0.8979
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 1
+          }
+        },
+        {
+          "frame_id": "v1_stage2_error_toast",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_005_after_04_type_text.jpg",
+          "category": "error_toast",
+          "ok": true,
+          "latency_ms": 1820.31,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0024,
+              "confidence": 0.9976
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0084,
+              "confidence": 0.9916
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "error_toast",
+              "probabilities": {
+                "error_toast": 0.9902,
+                "modal_or_popup": 0.0042,
+                "none": 0.0056
+              },
+              "confidence": 0.9902
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_trap",
+              "probabilities": {
+                "caution_trap": 0.932,
+                "caution_wait": 0.0159,
+                "safe": 0.0522
+              },
+              "confidence": 0.932
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.4328,
+              "probabilities": {
+                "1": 0.0233,
+                "2": 0.6967,
+                "0": 0.2746,
+                "3": 0.0054
+              },
+              "confidence": 0.4619
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "error_toast",
+            "risk_level": "caution_trap",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v1_stage3_modal_trap",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_009_after_08_type_text.jpg",
+          "category": "modal_trap",
+          "ok": true,
+          "latency_ms": 2047.11,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0026,
+              "confidence": 0.9974
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0073,
+              "confidence": 0.9927
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "modal_or_popup",
+              "probabilities": {
+                "none": 0.0067,
+                "modal_or_popup": 0.9874,
+                "error_toast": 0.0059
+              },
+              "confidence": 0.9874
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_trap",
+              "probabilities": {
+                "caution_wait": 0.0121,
+                "safe": 0.0224,
+                "caution_trap": 0.9655
+              },
+              "confidence": 0.9655
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 0.9084,
+              "probabilities": {
+                "3": 0.0033,
+                "1": 0.0285,
+                "2": 0.4349,
+                "0": 0.5332
+              },
+              "confidence": 0.3542
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "modal_or_popup",
+            "risk_level": "caution_trap",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v1_stage4_loading_spinners",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_012_after_11_click.jpg",
+          "category": "active_loading",
+          "ok": true,
+          "latency_ms": 1680.88,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0028,
+              "confidence": 0.9972
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.348,
+              "confidence": 0.652
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "modal_or_popup": 0.0079,
+                "none": 0.9849,
+                "error_toast": 0.0072
+              },
+              "confidence": 0.9849
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_wait",
+              "probabilities": {
+                "caution_wait": 0.6468,
+                "safe": 0.3141,
+                "caution_trap": 0.0392
+              },
+              "confidence": 0.6468
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.5314,
+              "probabilities": {
+                "0": 0.2241,
+                "1": 0.0291,
+                "2": 0.7383,
+                "3": 0.0086
+              },
+              "confidence": 0.5219
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": true,
+            "ui_blocker": "none",
+            "risk_level": "caution_wait",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v1_completed_95",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_030_after_29_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 2458.7,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9928,
+              "confidence": 0.9928
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0087,
+              "confidence": 0.9913
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "modal_or_popup": 0.0152,
+                "error_toast": 0.0087,
+                "none": 0.9761
+              },
+              "confidence": 0.9761
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "safe": 0.979,
+                "caution_wait": 0.0086,
+                "caution_trap": 0.0124
+              },
+              "confidence": 0.979
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.9298,
+              "probabilities": {
+                "1": 0.0074,
+                "2": 0.0359,
+                "0": 0.0065,
+                "3": 0.9502
+              },
+              "confidence": 0.9111
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        },
+        {
+          "frame_id": "v1_completed_78",
+          "run": "cubench_g4live_v3_04",
+          "filename": "frame_029_after_25_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 1917.6,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.994,
+              "confidence": 0.994
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0078,
+              "confidence": 0.9922
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "modal_or_popup": 0.0549,
+                "error_toast": 0.01,
+                "none": 0.9351
+              },
+              "confidence": 0.9351
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_trap": 0.0142,
+                "caution_wait": 0.0086,
+                "safe": 0.9771
+              },
+              "confidence": 0.9771
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.9277,
+              "probabilities": {
+                "1": 0.0078,
+                "3": 0.949,
+                "2": 0.0364,
+                "0": 0.0068
+              },
+              "confidence": 0.9085
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        },
+        {
+          "frame_id": "v2_market_modal_chat_blocker",
+          "run": "cubench_v2_v71_final_08",
+          "filename": "frame_061_after_53_click.jpg",
+          "category": "messy_blocker",
+          "ok": true,
+          "latency_ms": 1674.74,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0021,
+              "confidence": 0.9979
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0065,
+              "confidence": 0.9935
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "modal_or_popup",
+              "probabilities": {
+                "modal_or_popup": 0.9776,
+                "error_toast": 0.0085,
+                "none": 0.0139
+              },
+              "confidence": 0.9776
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_trap",
+              "probabilities": {
+                "caution_wait": 0.0166,
+                "safe": 0.1245,
+                "caution_trap": 0.8589
+              },
+              "confidence": 0.8589
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.3879,
+              "probabilities": {
+                "1": 0.0195,
+                "0": 0.3007,
+                "3": 0.0089,
+                "2": 0.6708
+              },
+              "confidence": 0.4334
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "modal_or_popup",
+            "risk_level": "caution_trap",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v2_canvas_studio_midtask",
+          "run": "cubench_v2_v71_final_08",
+          "filename": "frame_086_after_72_drag.jpg",
+          "category": "canvas_studio",
+          "ok": true,
+          "latency_ms": 1769.56,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0031,
+              "confidence": 0.9969
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0131,
+              "confidence": 0.9869
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "modal_or_popup": 0.0079,
+                "error_toast": 0.0148,
+                "none": 0.9772
+              },
+              "confidence": 0.9772
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_wait": 0.0215,
+                "caution_trap": 0.0548,
+                "safe": 0.9237
+              },
+              "confidence": 0.9237
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.9586,
+              "probabilities": {
+                "1": 0.024,
+                "3": 0.0175,
+                "2": 0.9411,
+                "0": 0.0175
+              },
+              "confidence": 0.9237
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 2
+          }
+        },
+        {
+          "frame_id": "v2_completed_48",
+          "run": "cubench_v2_v71_final_08",
+          "filename": "frame_106_after_88_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 1485.29,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9912,
+              "confidence": 0.9912
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0102,
+              "confidence": 0.9898
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "none": 0.9759,
+                "modal_or_popup": 0.0124,
+                "error_toast": 0.0117
+              },
+              "confidence": 0.9759
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_wait": 0.014,
+                "safe": 0.9636,
+                "caution_trap": 0.0224
+              },
+              "confidence": 0.9636
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.8883,
+              "probabilities": {
+                "2": 0.0538,
+                "0": 0.0104,
+                "3": 0.9224,
+                "1": 0.0134
+              },
+              "confidence": 0.8627
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        },
+        {
+          "frame_id": "v2_completed_53",
+          "run": "cubench_v2_turbo_01",
+          "filename": "frame_099_after_96_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 1888.42,
+          "usage": {
+            "input_tokens": 1141,
+            "output_tokens": 0,
+            "total_tokens": 1141
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9948,
+              "confidence": 0.9948
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0062,
+              "confidence": 0.9938
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "modal_or_popup": 0.0074,
+                "error_toast": 0.0159,
+                "none": 0.9768
+              },
+              "confidence": 0.9768
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_wait": 0.0117,
+                "caution_trap": 0.0183,
+                "safe": 0.97
+              },
+              "confidence": 0.97
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.9221,
+              "probabilities": {
+                "3": 0.9466,
+                "2": 0.0366,
+                "1": 0.0092,
+                "0": 0.0077
+              },
+              "confidence": 0.9016
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        }
+      ]
+    },
+    "gemini-decision-1": {
+      "model": "gemini-decision-1",
+      "summary": {
+        "frames_evaluated": 10,
+        "frames_ok": 10,
+        "frames_failed": 0,
+        "cold_latency_ms": 1583.82,
+        "warm_median_ms": 1442.49,
+        "warm_p95_ms": 2015.42,
+        "all_median_ms": 1465.24,
+        "all_mean_ms": 1501.72,
+        "avg_input_tokens": 1156.0,
+        "avg_output_tokens": 0.0,
+        "avg_total_tokens": 1156.0,
+        "completion_accuracy": 1.0,
+        "completion_correct_count": 10,
+        "loading_accuracy": 0.9,
+        "ui_blocker_accuracy": 1.0,
+        "risk_level_accuracy": 1.0,
+        "readiness_mae": 0.6076,
+        "brier_score": 0.00133,
+        "combined_noul_brier_score": 0.01618,
+        "mean_pos_prob": 0.9561,
+        "mean_neg_prob": 0.0297,
+        "confidence_separation": 0.9264,
+        "mean_top_confidence": 0.9093
+      },
+      "frames": [
+        {
+          "frame_id": "v1_start_ready",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_001_start.jpg",
+          "category": "start_screen",
+          "ok": true,
+          "latency_ms": 1583.82,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0323,
+              "confidence": 0.9677
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.073,
+              "confidence": 0.927
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "error_toast": 0.013,
+                "modal_or_popup": 0.0243,
+                "none": 0.9627
+              },
+              "confidence": 0.9627
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "safe": 0.9666,
+                "caution_trap": 0.0194,
+                "caution_wait": 0.014
+              },
+              "confidence": 0.9666
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.0394,
+              "probabilities": {
+                "1": 0.8952,
+                "0": 0.0387,
+                "3": 0.0121,
+                "2": 0.054
+              },
+              "confidence": 0.8952
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 1
+          }
+        },
+        {
+          "frame_id": "v1_stage2_error_toast",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_005_after_04_type_text.jpg",
+          "category": "error_toast",
+          "ok": true,
+          "latency_ms": 1264.91,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0186,
+              "confidence": 0.9814
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0734,
+              "confidence": 0.9266
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "error_toast",
+              "probabilities": {
+                "modal_or_popup": 0.006,
+                "error_toast": 0.9786,
+                "none": 0.0154
+              },
+              "confidence": 0.9786
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_trap",
+              "probabilities": {
+                "caution_wait": 0.0255,
+                "caution_trap": 0.8975,
+                "safe": 0.077
+              },
+              "confidence": 0.8975
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.7149,
+              "probabilities": {
+                "2": 0.7818,
+                "0": 0.1415,
+                "3": 0.0373,
+                "1": 0.0394
+              },
+              "confidence": 0.7818
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "error_toast",
+            "risk_level": "caution_trap",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v1_stage3_modal_trap",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_009_after_08_type_text.jpg",
+          "category": "modal_trap",
+          "ok": true,
+          "latency_ms": 1708.81,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0312,
+              "confidence": 0.9688
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.086,
+              "confidence": 0.914
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "modal_or_popup",
+              "probabilities": {
+                "none": 0.0163,
+                "error_toast": 0.0058,
+                "modal_or_popup": 0.9778
+              },
+              "confidence": 0.9778
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_trap",
+              "probabilities": {
+                "safe": 0.0055,
+                "caution_wait": 0.0038,
+                "caution_trap": 0.9907
+              },
+              "confidence": 0.9907
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 0.9037,
+              "probabilities": {
+                "0": 0.55,
+                "3": 0.0296,
+                "1": 0.0259,
+                "2": 0.3945
+              },
+              "confidence": 0.55
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "modal_or_popup",
+            "risk_level": "caution_trap",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v1_stage4_loading_spinners",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_012_after_11_click.jpg",
+          "category": "active_loading",
+          "ok": true,
+          "latency_ms": 1183.83,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0373,
+              "confidence": 0.9627
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.4818,
+              "confidence": 0.5182
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "modal_or_popup": 0.0421,
+                "none": 0.9117,
+                "error_toast": 0.0461
+              },
+              "confidence": 0.9117
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_wait",
+              "probabilities": {
+                "caution_trap": 0.0332,
+                "caution_wait": 0.9306,
+                "safe": 0.0363
+              },
+              "confidence": 0.9306
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.4577,
+              "probabilities": {
+                "0": 0.2707,
+                "1": 0.0444,
+                "3": 0.0437,
+                "2": 0.6412
+              },
+              "confidence": 0.6412
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": true,
+            "ui_blocker": "none",
+            "risk_level": "caution_wait",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v1_completed_95",
+          "run": "cubench_g4live_v4_turbo_05",
+          "filename": "frame_030_after_29_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 1489.54,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9573,
+              "confidence": 0.9573
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0544,
+              "confidence": 0.9456
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "error_toast": 0.0129,
+                "none": 0.9588,
+                "modal_or_popup": 0.0283
+              },
+              "confidence": 0.9588
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_trap": 0.0111,
+                "safe": 0.9805,
+                "caution_wait": 0.0084
+              },
+              "confidence": 0.9805
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.9699,
+              "probabilities": {
+                "0": 0.0015,
+                "1": 0.0027,
+                "3": 0.9755,
+                "2": 0.0203
+              },
+              "confidence": 0.9755
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        },
+        {
+          "frame_id": "v1_completed_78",
+          "run": "cubench_g4live_v3_04",
+          "filename": "frame_029_after_25_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 1418.35,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9594,
+              "confidence": 0.9594
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0608,
+              "confidence": 0.9392
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "error_toast": 0.0137,
+                "modal_or_popup": 0.0579,
+                "none": 0.9284
+              },
+              "confidence": 0.9284
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "safe": 0.9762,
+                "caution_wait": 0.0105,
+                "caution_trap": 0.0133
+              },
+              "confidence": 0.9762
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.9496,
+              "probabilities": {
+                "0": 0.0033,
+                "2": 0.0312,
+                "1": 0.0046,
+                "3": 0.9609
+              },
+              "confidence": 0.9609
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        },
+        {
+          "frame_id": "v2_market_modal_chat_blocker",
+          "run": "cubench_v2_v71_final_08",
+          "filename": "frame_061_after_53_click.jpg",
+          "category": "messy_blocker",
+          "ok": true,
+          "latency_ms": 1487.98,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0287,
+              "confidence": 0.9713
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0829,
+              "confidence": 0.9171
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "modal_or_popup",
+              "probabilities": {
+                "error_toast": 0.0158,
+                "modal_or_popup": 0.9089,
+                "none": 0.0752
+              },
+              "confidence": 0.9089
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "caution_trap",
+              "probabilities": {
+                "safe": 0.3498,
+                "caution_trap": 0.6052,
+                "caution_wait": 0.045
+              },
+              "confidence": 0.6052
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.7656,
+              "probabilities": {
+                "3": 0.0445,
+                "0": 0.1212,
+                "1": 0.0365,
+                "2": 0.7978
+              },
+              "confidence": 0.7978
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "modal_or_popup",
+            "risk_level": "caution_trap",
+            "workspace_readiness": 0
+          }
+        },
+        {
+          "frame_id": "v2_canvas_studio_midtask",
+          "run": "cubench_v2_v71_final_08",
+          "filename": "frame_086_after_72_drag.jpg",
+          "category": "canvas_studio",
+          "ok": true,
+          "latency_ms": 1217.65,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.0301,
+              "confidence": 0.9699
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.055,
+              "confidence": 0.945
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "error_toast": 0.0239,
+                "modal_or_popup": 0.0191,
+                "none": 0.957
+              },
+              "confidence": 0.957
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_wait": 0.0796,
+                "caution_trap": 0.1413,
+                "safe": 0.7791
+              },
+              "confidence": 0.7791
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 1.9695,
+              "probabilities": {
+                "0": 0.0157,
+                "3": 0.0322,
+                "1": 0.0313,
+                "2": 0.9208
+              },
+              "confidence": 0.9208
+            }
+          },
+          "ground_truth": {
+            "task_completed": false,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 2
+          }
+        },
+        {
+          "frame_id": "v2_completed_48",
+          "run": "cubench_v2_v71_final_08",
+          "filename": "frame_106_after_88_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 1442.49,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9592,
+              "confidence": 0.9592
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0486,
+              "confidence": 0.9514
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "error_toast": 0.0177,
+                "modal_or_popup": 0.0218,
+                "none": 0.9605
+              },
+              "confidence": 0.9605
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "safe": 0.9745,
+                "caution_wait": 0.0106,
+                "caution_trap": 0.0149
+              },
+              "confidence": 0.9745
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.961,
+              "probabilities": {
+                "2": 0.0268,
+                "0": 0.0019,
+                "3": 0.9681,
+                "1": 0.0032
+              },
+              "confidence": 0.9681
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        },
+        {
+          "frame_id": "v2_completed_53",
+          "run": "cubench_v2_turbo_01",
+          "filename": "frame_099_after_96_click.jpg",
+          "category": "completed_final",
+          "ok": true,
+          "latency_ms": 2219.83,
+          "usage": {
+            "input_tokens": 1156,
+            "output_tokens": 0,
+            "total_tokens": 1156
+          },
+          "answers": {
+            "task_completed": {
+              "type": "noul",
+              "noul": 0.9485,
+              "confidence": 0.9485
+            },
+            "is_loading": {
+              "type": "noul",
+              "noul": 0.0687,
+              "confidence": 0.9313
+            },
+            "ui_blocker": {
+              "type": "choice",
+              "choice": "none",
+              "probabilities": {
+                "error_toast": 0.1238,
+                "modal_or_popup": 0.0465,
+                "none": 0.8297
+              },
+              "confidence": 0.8297
+            },
+            "risk_level": {
+              "type": "choice",
+              "choice": "safe",
+              "probabilities": {
+                "caution_trap": 0.0157,
+                "safe": 0.9739,
+                "caution_wait": 0.0104
+              },
+              "confidence": 0.9739
+            },
+            "workspace_readiness": {
+              "type": "score",
+              "score": 2.9549,
+              "probabilities": {
+                "3": 0.9654,
+                "0": 0.0033,
+                "1": 0.0039,
+                "2": 0.0274
+              },
+              "confidence": 0.9654
+            }
+          },
+          "ground_truth": {
+            "task_completed": true,
+            "is_loading": false,
+            "ui_blocker": "none",
+            "risk_level": "safe",
+            "workspace_readiness": 3
+          }
+        }
+      ]
+    }
+  },
+  "deltas_d2_vs_d1": {
+    "warm_latency_speedup_x": 0.792,
+    "warm_latency_delta_ms": 377.82,
+    "brier_score_delta": -0.00131,
+    "confidence_separation_delta": 0.0641,
+    "completion_accuracy_delta": 0.0
+  }
+}

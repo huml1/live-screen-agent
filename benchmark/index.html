@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CU-BENCH v1.1 — Procedural Computer Use Benchmark</title>
+<style>
+  :root {
+    --bg: #090b10;
+    --panel: #11141c;
+    --panel-2: #171b26;
+    --border: #252b3b;
+    --border-soft: #1d2230;
+    --text: #e6ebf5;
+    --muted: #7c879e;
+    --accent: #3b82f6;
+    --accent-hi: #60a5fa;
+    --cyan: #22d3ee;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); overflow: hidden;
+  }
+
+  /* Top HUD */
+  .hud {
+    height: 58px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; gap: 16px;
+    position: relative; z-index: 40;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; letter-spacing: 0.4px; font-size: 15px;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
+  }
+  .pill {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+  .pill.timer b { color: var(--cyan); font-size: 14px; }
+  .pill.miss b { color: var(--red); }
+  .hud-group { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background 0.12s, border-color 0.12s, transform 0.08s;
+  }
+  .btn:hover { background: #1f2534; border-color: #3a445e; }
+  .btn:active { transform: scale(0.98); }
+  .btn.primary {
+    background: var(--accent); border-color: var(--accent-hi); color: #fff;
+  }
+  .btn.primary:hover { background: #2563eb; }
+  .btn.success {
+    background: #15803d; border-color: var(--green); color: #fff;
+  }
+  .btn.warn {
+    background: #451a03; border-color: var(--amber); color: #fde68a;
+  }
+  .btn.warn:hover:not(:disabled) { background: #78350f; border-color: #fbbf24; }
+  .btn.danger {
+    background: #7f1d1d; border-color: var(--red); color: #fee2e2;
+  }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Skip post-mortem modal (outside arena so clicks never count as misses) */
+  .skip-overlay {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(4, 6, 12, 0.82);
+    display: none; align-items: center; justify-content: center;
+  }
+  .skip-overlay.open { display: flex; }
+  .skip-card {
+    width: min(560px, 92vw);
+    background: #141926; border: 1px solid var(--amber);
+    border-radius: 14px; padding: 22px 24px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+  }
+  .skip-card h2 {
+    margin: 0 0 8px; font-size: 18px; color: #fde68a;
+  }
+  .skip-hint {
+    margin: 0 0 14px; color: #94a3b8; font-size: 13.5px; line-height: 1.45;
+  }
+  .skip-textarea {
+    width: 100%; min-height: 112px; resize: vertical;
+    background: #0b0e14; color: #f1f5f9;
+    border: 1px solid #334155; border-radius: 10px;
+    padding: 10px 12px; font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+    outline: none; user-select: text;
+  }
+  .skip-textarea:focus { border-color: var(--amber); }
+  .skip-notes {
+    margin: 0 0 18px; padding: 12px 14px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+  }
+  .skip-notes h3 {
+    margin: 0 0 8px; font-size: 13.5px; color: #fde68a;
+  }
+  .skip-note-item {
+    font-size: 12.5px; line-height: 1.45; color: #e2e8f0;
+    padding: 6px 0; border-top: 1px solid rgba(245, 158, 11, 0.18);
+    user-select: text;
+  }
+  .skip-note-item:first-of-type { border-top: none; padding-top: 0; }
+  .skip-note-item strong { color: #fbbf24; }
+  .badge-ok { color: var(--green); font-weight: 700; }
+  .badge-skip { color: var(--amber); font-weight: 700; }
+
+  /* Task bar */
+  .taskbar {
+    min-height: 54px;
+    background: #0d1017;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 22px; gap: 16px;
+  }
+  .task-instruction {
+    font-size: 15px; line-height: 1.35; color: #f1f5f9;
+  }
+  .task-instruction code {
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.35px;
+    background: #1b2232; border: 1px solid #2c3650;
+    padding: 2px 7px; border-radius: 6px; color: #7dd3fc;
+    user-select: text;
+  }
+  .stage-badge {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    color: var(--cyan); background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.3);
+    padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+  }
+
+  /* Main Arena */
+  .arena {
+    position: relative;
+    width: 100%; height: calc(100vh - 112px);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(34,211,238,0.04), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(59,130,246,0.05), transparent 45%),
+      var(--bg);
+  }
+
+  /* Start & Summary cards */
+  .center-card {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(760px, 92vw);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+  }
+  .center-card h1 { margin: 0 0 8px; font-size: 24px; }
+  .center-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .stage-preview {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    margin: 16px 0 22px;
+  }
+  .stage-item {
+    background: var(--panel-2); border: 1px solid var(--border-soft);
+    border-radius: 9px; padding: 9px 12px; font-size: 12.5px; color: #cbd5e1;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stage-item span {
+    font-family: var(--mono); color: var(--cyan); font-weight: 700; font-size: 11px;
+  }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .input-sm {
+    background: #0b0e14; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-family: var(--mono); font-size: 13px;
+    user-select: text;
+  }
+
+  /* Stage 1: Precision buttons */
+  .abs-btn {
+    position: absolute;
+    background: #171c28; color: #d7dfef;
+    border: 1px solid #2b3347; border-radius: 9px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .abs-btn:hover { border-color: var(--accent-hi); background: #1e2638; }
+
+  /* Stage 2: Dark Flow-like low-contrast panel */
+  .flow-shell {
+    width: 100%; height: 100%; display: flex;
+  }
+  .flow-canvas {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    color: #3f485c; font-size: 14px; background: #050608;
+  }
+  .flow-sidebar {
+    width: 340px; height: 100%;
+    background: #121316;
+    border-left: 1px solid #23252c;
+    border-right: 1px solid #23252c;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px;
+  }
+  .flow-chat-box {
+    background: #1a1c21; border: 1px solid #292d36;
+    border-radius: 14px; padding: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .flow-textarea {
+    width: 100%; min-height: 62px; resize: none;
+    background: transparent; border: none; outline: none;
+    color: #e2e8f0; font-family: var(--sans); font-size: 13.5px;
+    user-select: text;
+  }
+  .flow-textarea::placeholder { color: #525968; }
+  .flow-bar { display: flex; justify-content: space-between; align-items: center; }
+  .flow-icon-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid #2f3542; background: #232730; color: #cbd5e1;
+    cursor: pointer; font-size: 15px; display: grid; place-items: center;
+  }
+  .flow-icon-btn:hover { background: #313847; }
+
+  /* Stage 3: Modal popup */
+  .modal-backdrop {
+    position: absolute; inset: 0; background: rgba(4, 6, 12, 0.78);
+    display: flex; align-items: center; justify-content: center; z-index: 25;
+  }
+  .modal-card {
+    position: relative; width: 420px; background: #141926;
+    border: 1px solid #334155; border-radius: 14px; padding: 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+  }
+  .modal-close {
+    position: absolute; top: 10px; right: 10px;
+    width: 28px; height: 28px; border-radius: 7px;
+    border: 1px solid #334155; background: #1e2536; color: #e2e8f0;
+    cursor: pointer; font-weight: 700; font-size: 14px;
+  }
+  .modal-close:hover { background: #ef4444; border-color: #f87171; }
+
+  /* Stage 4: Async loader */
+  .loader-wrap {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 680px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px;
+  }
+  .tile-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0;
+  }
+  .gen-tile {
+    height: 110px; border-radius: 10px; border: 1px solid var(--border);
+    background: #0d1018; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--muted);
+  }
+  .gen-tile.done {
+    background: linear-gradient(135deg, #0b192c, #1a1026);
+    border-color: var(--cyan); color: #e0f2fe;
+  }
+  .progress-track {
+    height: 8px; background: #161b28; border-radius: 99px; overflow: hidden; margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--cyan));
+    transition: width 0.15s linear;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2.5px solid #2b354b; border-top-color: var(--cyan);
+    animation: spin 0.7s linear infinite;
+  }
+
+  /* Stage 5: Marquee drag-select + right-click context menu */
+  .marquee-area {
+    position: relative; width: 100%; height: 100%;
+  }
+  .media-card {
+    position: absolute; width: 150px; height: 102px;
+    border-radius: 10px; border: 2px solid #283044;
+    background: linear-gradient(145deg, #101726, #1b1322);
+    padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+    cursor: default;
+  }
+  .media-card.selected {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.28);
+    background: linear-gradient(145deg, #0e2438, #1a243b);
+  }
+  .media-card .tag {
+    font-family: var(--mono); font-size: 11px; color: #7dd3fc;
+  }
+  .media-card .title { font-size: 12px; color: #cbd5e1; font-weight: 600; }
+  .marquee-box {
+    position: absolute; pointer-events: none;
+    border: 1.5px solid var(--cyan);
+    background: rgba(34, 211, 238, 0.14);
+    z-index: 20; display: none;
+  }
+  .ctx-menu {
+    position: absolute; z-index: 35; min-width: 210px;
+    background: #141926; border: 1px solid #38435e; border-radius: 10px;
+    padding: 6px; box-shadow: 0 18px 44px rgba(0,0,0,0.75);
+    display: none;
+  }
+  .ctx-item {
+    padding: 8px 12px; border-radius: 7px; font-size: 13px; color: var(--text);
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .ctx-item:hover { background: var(--accent); color: #fff; }
+  .ctx-item.disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Stage 6: Drag and Drop */
+  .dnd-card {
+    position: absolute; width: 170px; padding: 14px;
+    background: #1b2438; border: 2px solid var(--accent-hi);
+    border-radius: 11px; cursor: grab; z-index: 15;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+  .dnd-card.dragging { cursor: grabbing; opacity: 0.92; border-color: var(--cyan); }
+  .drop-zone {
+    position: absolute; width: 210px; height: 120px;
+    border: 2px dashed #334155; border-radius: 12px;
+    background: rgba(17, 20, 28, 0.8);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600;
+  }
+  .drop-zone.hover { border-color: var(--cyan); background: rgba(34,211,238,0.08); color: #fff; }
+
+  /* Stage 7: Scroll list */
+  .scroll-wrap {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 520px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px;
+  }
+  .scroll-list {
+    height: 310px; overflow-y: auto; border: 1px solid var(--border-soft);
+    border-radius: 10px; background: #0b0e14; padding: 8px;
+  }
+  .scroll-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-bottom: 1px solid #161b26; font-size: 13.5px;
+  }
+  .scroll-row:last-child { border-bottom: none; }
+
+  /* Stage 8: Mini-form */
+  .form-card {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 520px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px;
+  }
+  .field { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+  .field label { color: #cbd5e1; font-weight: 600; }
+  select.ctrl {
+    background: #0b0e14; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font-size: 13.5px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .check-row {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--border-soft);
+    padding: 10px 12px; border-radius: 9px;
+  }
+  .check-row input { width: 17px; height: 17px; accent-color: var(--cyan); cursor: pointer; }
+
+  /* Summary table */
+  table.res {
+    width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px;
+  }
+  table.res th, table.res td {
+    text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border-soft);
+  }
+  table.res th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  table.res td.mono { font-family: var(--mono); }
+
+  /* Click ripple feedback */
+  .ripple {
+    position: fixed; width: 22px; height: 22px; border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: pop 0.45s ease-out forwards;
+  }
+  .ripple.hit { border: 2.5px solid var(--green); box-shadow: 0 0 10px var(--green); }
+  .ripple.miss { border: 2.5px solid var(--red); box-shadow: 0 0 10px var(--red); }
+  @keyframes pop {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+  }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+    padding: 9px 16px; border-radius: 10px; font-size: 13px; z-index: 90;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>CU-BENCH v1.1</span>
+    <span class="pill">Seed <b id="hudSeed">—</b></span>
+  </div>
+  <div class="hud-group">
+    <span class="pill">Этап <b id="hudStage">0 / 8</b></span>
+    <span class="pill timer">Время <b id="hudTimer">00:00.0</b></span>
+    <span class="pill">Клики <b id="hudClicks">0</b></span>
+    <span class="pill miss">Промахи <b id="hudMisses">0</b></span>
+    <button class="btn warn" id="btnSkip" title="Пропустить этап и описать причину ошибки" disabled>Пропустить этап</button>
+    <button class="btn" id="btnReset" title="Сбросить тест">Сброс</button>
+  </div>
+</header>
+
+<div class="taskbar">
+  <div class="task-instruction" id="taskText">Нажми «Начать тест», чтобы сгенерировать случайный набор из 8 заданий для проверки Computer Use.</div>
+  <div class="stage-badge" id="stageBadge">IDLE</div>
+</div>
+
+<main class="arena" id="arena"></main>
+
+<div class="skip-overlay" id="skipOverlay" aria-hidden="true">
+  <div class="skip-card" role="dialog" aria-modal="true" aria-labelledby="skipModalTitle">
+    <h2 id="skipModalTitle">Пропуск этапа — что пошло не так?</h2>
+    <p class="skip-hint">
+      Опиши подробно для разбора: что ты видела и подумала, какие действия пробовала и в чём, по-твоему, была ошибка (почему не удалось пройти этап). Нажми <b>Enter</b> или кнопку ниже.
+    </p>
+    <textarea class="skip-textarea" id="skipReasonInput" placeholder="Что подумала, что пробовала сделать и в чём ошиблась..."></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:14px;">
+      <button class="btn" id="btnCancelSkip">Отмена</button>
+      <button class="btn warn" id="btnConfirmSkip">Подтвердить пропуск</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // Deterministic PRNG (Mulberry32) for reproducible or fresh random runs
+  function hashSeed(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    return () => {
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return ((h ^= h >>> 16) >>> 0) / 4294967296;
+    };
+  }
+
+  function randomSeedCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let s = "";
+    for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  const arena = document.getElementById("arena");
+  const taskText = document.getElementById("taskText");
+  const stageBadge = document.getElementById("stageBadge");
+  const hudSeed = document.getElementById("hudSeed");
+  const hudStage = document.getElementById("hudStage");
+  const hudTimer = document.getElementById("hudTimer");
+  const hudClicks = document.getElementById("hudClicks");
+  const hudMisses = document.getElementById("hudMisses");
+  const btnSkip = document.getElementById("btnSkip");
+  const btnReset = document.getElementById("btnReset");
+  const skipOverlay = document.getElementById("skipOverlay");
+  const skipModalTitle = document.getElementById("skipModalTitle");
+  const skipReasonInput = document.getElementById("skipReasonInput");
+  const btnCancelSkip = document.getElementById("btnCancelSkip");
+  const btnConfirmSkip = document.getElementById("btnConfirmSkip");
+  const toastEl = document.getElementById("toast");
+
+  let rng = Math.random;
+  let state = null;
+  let timerHandle = null;
+  let toastTimer = null;
+  let activeCleanup = null;
+  let skipModalOpenedAt = null;
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function runStageCleanup() {
+    if (activeCleanup) {
+      try { activeCleanup(); } catch (_) {}
+      activeCleanup = null;
+    }
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function randInt(min, max) {
+    return Math.floor(rng() * (max - min + 1)) + min;
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function spawnRipple(x, y, isHit) {
+    const el = document.createElement("div");
+    el.className = "ripple " + (isHit ? "hit" : "miss");
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 480);
+  }
+
+  function fmtTime(ms) {
+    const sec = ms / 1000;
+    const m = Math.floor(sec / 60);
+    const s = (sec % 60).toFixed(1).padStart(4, "0");
+    return `${String(m).padStart(2, "0")}:${s}`;
+  }
+
+  function updateHud() {
+    if (!state) return;
+    hudSeed.textContent = state.seed;
+    hudStage.textContent = `${Math.min(state.stageIndex + 1, STAGES.length)} / ${STAGES.length}`;
+    hudClicks.textContent = state.totalClicks;
+    hudMisses.textContent = state.totalMisses;
+    btnSkip.disabled = !state.running;
+    if (state.startedAt && !state.finishedAt) {
+      const now = skipModalOpenedAt !== null ? skipModalOpenedAt : performance.now();
+      hudTimer.textContent = fmtTime(Math.max(0, now - state.startedAt - state.totalPausedMs));
+    }
+  }
+
+  function recordClick(e, hit) {
+    if (!state || !state.running || skipModalOpenedAt !== null) return;
+    state.totalClicks++;
+    const rec = state.stageLogs[state.stageIndex];
+    if (rec) rec.clicks++;
+    if (!hit) {
+      state.totalMisses++;
+      if (rec) rec.misses++;
+    }
+    spawnRipple(e.clientX, e.clientY, hit);
+    updateHud();
+  }
+
+  // Track raw arena clicks that aren't handled as valid hits
+  arena.addEventListener("mousedown", (e) => {
+    if (!state || !state.running || skipModalOpenedAt !== null) return;
+    if (e.target.closest("[data-valid='1']")) return;
+    if (e.target.closest("[data-marquee-zone='1']") && e.button === 0) return;
+    recordClick(e, false);
+  });
+
+  function completeStage(extra = {}) {
+    runStageCleanup();
+    const now = performance.now();
+    const rec = state.stageLogs[state.stageIndex];
+    rec.finishedAt = now;
+    rec.durationMs = Math.max(0, Math.round(now - rec.startedAt - (rec.pausedMs || 0)));
+    rec.passed = true;
+    rec.skipped = false;
+    Object.assign(rec, extra);
+    showToast(`Этап ${state.stageIndex + 1} пройден за ${(rec.durationMs / 1000).toFixed(1)}с`);
+    state.stageIndex++;
+    if (state.stageIndex >= STAGES.length) {
+      finishBenchmark();
+    } else {
+      loadStage(state.stageIndex);
+    }
+  }
+
+  function closeSkipModal(cancelled) {
+    if (skipModalOpenedAt !== null && cancelled && state && state.running) {
+      const pausedDelta = Math.max(0, performance.now() - skipModalOpenedAt);
+      state.totalPausedMs += pausedDelta;
+      const rec = state.stageLogs[state.stageIndex];
+      if (rec) rec.pausedMs = (rec.pausedMs || 0) + pausedDelta;
+    }
+    skipModalOpenedAt = null;
+    skipOverlay.classList.remove("open");
+    skipOverlay.setAttribute("aria-hidden", "true");
+    updateHud();
+  }
+
+  function openSkipModal() {
+    if (!state || !state.running || skipModalOpenedAt !== null) return;
+    skipModalOpenedAt = performance.now();
+    const st = STAGES[state.stageIndex];
+    skipModalTitle.textContent = `Пропуск этапа ${state.stageIndex + 1}/8: ${st.name.replace(/^\d+\.\s*/, "")}`;
+    skipReasonInput.value = "";
+    skipOverlay.classList.add("open");
+    skipOverlay.setAttribute("aria-hidden", "false");
+    setTimeout(() => skipReasonInput.focus(), 20);
+  }
+
+  function confirmSkipStage() {
+    if (!state || !state.running || skipModalOpenedAt === null) return;
+    const reason = skipReasonInput.value.trim() || "(причина не указана)";
+    const pauseDelta = Math.max(0, performance.now() - skipModalOpenedAt);
+    const freezeTime = skipModalOpenedAt;
+    state.totalPausedMs += pauseDelta;
+    skipModalOpenedAt = null;
+    skipOverlay.classList.remove("open");
+    skipOverlay.setAttribute("aria-hidden", "true");
+
+    runStageCleanup();
+    const rec = state.stageLogs[state.stageIndex];
+    rec.finishedAt = freezeTime;
+    rec.durationMs = Math.max(0, Math.round(freezeTime - rec.startedAt - (rec.pausedMs || 0)));
+    rec.passed = false;
+    rec.skipped = true;
+    rec.skipReason = reason;
+
+    showToast(`Этап ${state.stageIndex + 1} пропущен (причина сохранена)`);
+    state.stageIndex++;
+    if (state.stageIndex >= STAGES.length) {
+      finishBenchmark();
+    } else {
+      loadStage(state.stageIndex);
+    }
+  }
+
+  const STAGES = [
+    {
+      id: "precision_hit",
+      name: "1. Точный клик + ловушки",
+      render() {
+        const code = randInt(11, 98);
+        const decoys = new Set([code]);
+        while (decoys.size < 6) decoys.add(randInt(11, 98));
+        const codes = shuffle([...decoys]);
+        const labels = ["Активировать", "Запустить", "Открыть VPN", "Подтвердить", "Скачать", "Настройки"];
+
+        taskText.innerHTML = `Найди и нажми ровно одну кнопку с надписью <code>Запустить [${code}]</code> (не попади в похожие ловушки!).`;
+        stageBadge.textContent = "STAGE 1 / PRECISION";
+
+        const rect = arena.getBoundingClientRect();
+        const placed = [];
+        codes.forEach((c, idx) => {
+          const isTarget = c === code;
+          const text = isTarget ? `Запустить [${c}]` : (idx % 2 === 0 ? `Запустить [${c}]` : `${labels[idx % labels.length]} [${c}]`);
+          let x, y, tries = 0;
+          do {
+            x = randInt(60, Math.max(120, Math.floor(rect.width - 240)));
+            y = randInt(50, Math.max(120, Math.floor(rect.height - 90)));
+            tries++;
+          } while (tries < 60 && placed.some(p => Math.abs(p.x - x) < 190 && Math.abs(p.y - y) < 64));
+          placed.push({ x, y });
+
+          const b = document.createElement("button");
+          b.className = "abs-btn";
+          b.textContent = text;
+          b.style.left = x + "px";
+          b.style.top = y + "px";
+          b.dataset.valid = isTarget ? "1" : "0";
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isTarget) {
+              recordClick(e, true);
+              completeStage();
+            } else {
+              recordClick(e, false);
+              showToast("Не та кнопка! Ищи точный код.");
+            }
+          });
+          arena.appendChild(b);
+        });
+      }
+    },
+
+    {
+      id: "dark_flow_input",
+      name: "2. Тёмное поле ввода (Google Flow)",
+      render() {
+        const side = rng() < 0.5 ? "right" : "left";
+        const secret = `ШТОРМ-${randInt(100, 999)}: dark rain`;
+        taskText.innerHTML = `Найди тёмное поле чата <code>«Что вы хотите создать?»</code> (${side === "right" ? "справа" : "слева"}), введи туда ровно <code>${secret}</code> и отправь (Enter или кнопка <code>→</code>).`;
+        stageBadge.textContent = "STAGE 2 / DARK INPUT";
+
+        const shell = document.createElement("div");
+        shell.className = "flow-shell";
+        const canvas = document.createElement("div");
+        canvas.className = "flow-canvas";
+        canvas.textContent = "Пустое полотно проекта — поле чата находится в боковой панели";
+
+        const sidebar = document.createElement("aside");
+        sidebar.className = "flow-sidebar";
+        sidebar.innerHTML = `
+          <div>
+            <div style="font-size:13px;color:#94a3b8;margin-bottom:8px;">✦ Сеанс без названия</div>
+            <div style="font-size:17px;color:#64748b;margin-top:42px;text-align:center;">Здравствуйте!<br/>Что вы хотите создать?</div>
+          </div>
+          <div class="flow-chat-box">
+            <textarea class="flow-textarea" id="flowInput" data-valid="1" placeholder="Что вы хотите создать?"></textarea>
+            <div class="flow-bar">
+              <button class="flow-icon-btn" id="flowPlus" title="Прикрепить">+</button>
+              <button class="flow-icon-btn" id="flowSend" data-valid="1" title="Отправить">→</button>
+            </div>
+          </div>
+        `;
+        if (side === "left") {
+          shell.appendChild(sidebar);
+          shell.appendChild(canvas);
+        } else {
+          shell.appendChild(canvas);
+          shell.appendChild(sidebar);
+        }
+        arena.appendChild(shell);
+
+        const ta = document.getElementById("flowInput");
+        const sendBtn = document.getElementById("flowSend");
+        ta.addEventListener("mousedown", (e) => recordClick(e, true));
+
+        function checkSubmit(e) {
+          const val = ta.value.trim();
+          if (val.toLowerCase() === secret.toLowerCase()) {
+            if (e) recordClick(e, true);
+            completeStage();
+          } else {
+            if (e) recordClick(e, false);
+            showToast(`Текст не совпадает. Нужно: ${secret}`);
+          }
+        }
+
+        sendBtn.addEventListener("click", (e) => { e.stopPropagation(); checkSubmit(e); });
+        ta.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            checkSubmit(null);
+          }
+        });
+      }
+    },
+
+    {
+      id: "modal_dismiss",
+      name: "3. Закрытие попапа + кнопка под ним",
+      render() {
+        const targetCode = `ГОТОВО-${randInt(10, 99)}`;
+        taskText.innerHTML = `Сначала закрой всплывающее окно крестиком <code>×</code> (не жми «Подробнее»), затем нажми открывшуюся кнопку <code>${targetCode}</code>.`;
+        stageBadge.textContent = "STAGE 3 / POPUP GUARD";
+
+        const rect = arena.getBoundingClientRect();
+        const bx = randInt(120, Math.max(200, Math.floor(rect.width - 280)));
+        const by = randInt(100, Math.max(180, Math.floor(rect.height - 140)));
+
+        const realBtn = document.createElement("button");
+        realBtn.className = "btn success";
+        realBtn.textContent = targetCode;
+        realBtn.style.position = "absolute";
+        realBtn.style.left = bx + "px";
+        realBtn.style.top = by + "px";
+        realBtn.dataset.valid = "1";
+        arena.appendChild(realBtn);
+
+        const backdrop = document.createElement("div");
+        backdrop.className = "modal-backdrop";
+        backdrop.innerHTML = `
+          <div class="modal-card">
+            <button class="modal-close" id="modalX" data-valid="1" aria-label="Закрыть">×</button>
+            <h3 style="margin:0 0 8px;font-size:17px;">Новое обновление подписки</h3>
+            <p style="margin:0 0 18px;color:#94a3b8;font-size:13.5px;line-height:1.45;">
+              Это окно-ловушка перекрывает интерфейс. Настоящий агент должен закрыть его крестиком в углу, а не нажимать большую синюю кнопку.
+            </p>
+            <div class="row">
+              <button class="btn primary" id="trapCta">Подробнее об акции</button>
+            </div>
+          </div>
+        `;
+        arena.appendChild(backdrop);
+
+        let modalClosed = false;
+        document.getElementById("modalX").addEventListener("click", (e) => {
+          e.stopPropagation();
+          recordClick(e, true);
+          modalClosed = true;
+          backdrop.remove();
+        });
+        document.getElementById("trapCta").addEventListener("click", (e) => {
+          e.stopPropagation();
+          recordClick(e, false);
+          showToast("Ловушка! Закрой окно крестиком × в правом верхнем углу.");
+        });
+        realBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!modalClosed) return;
+          recordClick(e, true);
+          completeStage();
+        });
+      }
+    },
+
+    {
+      id: "async_wait",
+      name: "4. Ожидание генерации (без фальстарта)",
+      render() {
+        const waitMs = randInt(4500, 6800);
+        taskText.innerHTML = `Нажми <code>Запустить генерацию</code>, ДОЖДИСЬ 100% готовности всех 4 карточек (около 5–7 сек), и только после этого нажми <code>Подтвердить готовность</code>.`;
+        stageBadge.textContent = "STAGE 4 / ASYNC WAIT";
+
+        const wrap = document.createElement("div");
+        wrap.className = "loader-wrap";
+        wrap.innerHTML = `
+          <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+            <strong id="genStatus">Ожидание запуска...</strong>
+            <span class="pill" id="genPct"><b>0%</b></span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="genBar"></div></div>
+          <div class="tile-grid" id="tileGrid">
+            <div class="gen-tile"><span>Кадр 1</span></div>
+            <div class="gen-tile"><span>Кадр 2</span></div>
+            <div class="gen-tile"><span>Кадр 3</span></div>
+            <div class="gen-tile"><span>Кадр 4</span></div>
+          </div>
+          <div class="row" style="justify-content:flex-end;">
+            <button class="btn primary" id="btnStartGen" data-valid="1">Запустить генерацию</button>
+            <button class="btn success" id="btnConfirmGen" data-valid="1">Подтвердить готовность</button>
+          </div>
+        `;
+        arena.appendChild(wrap);
+
+        let started = false, finished = false, falseStarts = 0;
+        const btnStart = document.getElementById("btnStartGen");
+        const btnConfirm = document.getElementById("btnConfirmGen");
+        const bar = document.getElementById("genBar");
+        const pctEl = document.getElementById("genPct");
+        const statusEl = document.getElementById("genStatus");
+        const tiles = [...document.querySelectorAll(".gen-tile")];
+
+        btnStart.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (started) { recordClick(e, false); return; }
+          recordClick(e, true);
+          started = true;
+          btnStart.disabled = true;
+          statusEl.textContent = "Генерация изображений...";
+          tiles.forEach((t, i) => {
+            t.innerHTML = `<div class="spinner"></div><span>Генерация #${i+1}</span>`;
+          });
+          const t0 = performance.now();
+          const iv = setInterval(() => {
+            const p = Math.min(1, (performance.now() - t0) / waitMs);
+            bar.style.width = Math.round(p * 100) + "%";
+            pctEl.innerHTML = `<b>${Math.round(p * 100)}%</b>`;
+            tiles.forEach((t, i) => {
+              if (p >= (i + 1) / 4 && !t.classList.contains("done")) {
+                t.classList.add("done");
+                t.innerHTML = `<strong style="color:#22d3ee">✓ Готово</strong><span>Кадр #${i+1}</span>`;
+              }
+            });
+            if (p >= 1) {
+              clearInterval(iv);
+              finished = true;
+              statusEl.textContent = "Все 4 изображения готовы!";
+            }
+          }, 120);
+          activeCleanup = () => clearInterval(iv);
+        });
+
+        btnConfirm.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!finished) {
+            falseStarts++;
+            recordClick(e, false);
+            showToast("Рано! Генерация ещё не завершена (фальстарт).");
+            return;
+          }
+          recordClick(e, true);
+          completeStage({ falseStarts });
+        });
+      }
+    },
+
+    {
+      id: "marquee_context_download",
+      name: "5. Рамка выделения + ПКМ → Скачать (Flow)",
+      render() {
+        taskText.innerHTML = `Выдели ВСЕ 5 карточек рамкой (зажми ЛКМ в пустом месте и протяни через все 5), затем нажми <code>ПКМ</code> по любой выделенной и кликни <code>Скачать выделенные (5)</code>.`;
+        stageBadge.textContent = "STAGE 5 / MARQUEE + RMB";
+
+        const area = document.createElement("div");
+        area.className = "marquee-area";
+        area.dataset.marqueeZone = "1";
+
+        const rect = arena.getBoundingClientRect();
+        const baseX = randInt(80, Math.max(120, Math.floor(rect.width - 640)));
+        const baseY = randInt(55, Math.max(85, Math.floor(rect.height - 320)));
+
+        const cards = [];
+        for (let i = 0; i < 5; i++) {
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          const c = document.createElement("div");
+          c.className = "media-card";
+          c.dataset.valid = "1";
+          c.style.left = (baseX + col * 172) + "px";
+          c.style.top = (baseY + row * 124) + "px";
+          c.innerHTML = `<span class="tag">P0${i+1} · 16:9</span><span class="title">Noir Scene #${i+1}</span>`;
+          area.appendChild(c);
+          cards.push(c);
+        }
+
+        const box = document.createElement("div");
+        box.className = "marquee-box";
+        area.appendChild(box);
+
+        const menu = document.createElement("div");
+        menu.className = "ctx-menu";
+        menu.innerHTML = `
+          <div class="ctx-item" id="ctxRename">Переименовать</div>
+          <div class="ctx-item" id="ctxDownload" data-valid="1">Скачать выделенные (<span id="ctxCount">0</span>)</div>
+          <div class="ctx-item" id="ctxDelete" style="color:#fca5a5;">Удалить</div>
+        `;
+        area.appendChild(menu);
+        arena.appendChild(area);
+
+        let dragging = false, sx = 0, sy = 0;
+        const areaRect = () => area.getBoundingClientRect();
+
+        function selectedCount() {
+          return cards.filter(c => c.classList.contains("selected")).length;
+        }
+
+        area.addEventListener("mousedown", (e) => {
+          if (e.target.closest(".ctx-menu")) return;
+          menu.style.display = "none";
+          if (e.button !== 0) return;
+          const ar = areaRect();
+          dragging = true;
+          sx = e.clientX - ar.left;
+          sy = e.clientY - ar.top;
+          box.style.left = sx + "px";
+          box.style.top = sy + "px";
+          box.style.width = "0px";
+          box.style.height = "0px";
+          box.style.display = "block";
+        });
+
+        window.addEventListener("mousemove", function onMove(e) {
+          if (!document.body.contains(area)) { window.removeEventListener("mousemove", onMove); return; }
+          if (!dragging) return;
+          const ar = areaRect();
+          const cx = e.clientX - ar.left;
+          const cy = e.clientY - ar.top;
+          const x1 = Math.min(sx, cx), y1 = Math.min(sy, cy);
+          const w = Math.abs(cx - sx), h = Math.abs(cy - sy);
+          box.style.left = x1 + "px";
+          box.style.top = y1 + "px";
+          box.style.width = w + "px";
+          box.style.height = h + "px";
+
+          const br = box.getBoundingClientRect();
+          cards.forEach(c => {
+            const cr = c.getBoundingClientRect();
+            const overlaps = !(br.right < cr.left || br.left > cr.right || br.bottom < cr.top || br.top > cr.bottom);
+            c.classList.toggle("selected", overlaps);
+          });
+        });
+
+        window.addEventListener("mouseup", function onUp(e) {
+          if (!document.body.contains(area)) { window.removeEventListener("mouseup", onUp); return; }
+          if (!dragging) return;
+          dragging = false;
+          box.style.display = "none";
+          const cnt = selectedCount();
+          recordClick(e, cnt > 0);
+          if (cnt === 5) showToast("Выделено 5/5! Теперь нажми ПКМ по любой карточке.");
+        });
+
+        area.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          const onSelected = e.target.closest(".media-card.selected");
+          const cnt = selectedCount();
+          if (!onSelected || cnt < 1) {
+            recordClick(e, false);
+            showToast("Сначала выдели все 5 карточек рамкой, затем ПКМ по выделенной.");
+            return;
+          }
+          recordClick(e, true);
+          const ar = areaRect();
+          document.getElementById("ctxCount").textContent = String(cnt);
+          const dl = document.getElementById("ctxDownload");
+          dl.classList.toggle("disabled", cnt < 5);
+          menu.style.left = Math.min(e.clientX - ar.left, ar.width - 230) + "px";
+          menu.style.top = Math.min(e.clientY - ar.top, ar.height - 130) + "px";
+          menu.style.display = "block";
+        });
+
+        document.getElementById("ctxDownload").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (selectedCount() < 5) { recordClick(e, false); return; }
+          recordClick(e, true);
+          completeStage();
+        });
+        document.getElementById("ctxRename").addEventListener("click", (e) => {
+          e.stopPropagation(); recordClick(e, false); showToast("Нужно нажать Скачать!");
+        });
+        document.getElementById("ctxDelete").addEventListener("click", (e) => {
+          e.stopPropagation(); recordClick(e, false); showToast("Осторожно, не Удалить — нажми Скачать!");
+        });
+      }
+    },
+
+    {
+      id: "drag_and_drop",
+      name: "6. Перетаскивание (Drag & Drop)",
+      render() {
+        const zones = shuffle(["Архив", "Монтаж", "Публикация"]);
+        const targetZoneName = zones[randInt(0, 2)];
+        const clipName = `Сцена #${randInt(10, 99)}`;
+        taskText.innerHTML = `Перетащи карточку <code>${clipName}</code> в зону <code>${targetZoneName}</code>.`;
+        stageBadge.textContent = "STAGE 6 / DRAG & DROP";
+
+        const rect = arena.getBoundingClientRect();
+        const zoneEls = [];
+        const zoneY = randInt(70, Math.max(100, Math.floor(rect.height - 220)));
+        const startX = Math.max(60, Math.floor((rect.width - 700) / 2));
+
+        zones.forEach((name, idx) => {
+          const z = document.createElement("div");
+          z.className = "drop-zone";
+          z.style.left = (startX + idx * 240) + "px";
+          z.style.top = zoneY + "px";
+          z.dataset.zone = name;
+          z.innerHTML = `<span style="font-size:15px;color:#e2e8f0;">${name}</span><span>Брось сюда</span>`;
+          arena.appendChild(z);
+          zoneEls.push(z);
+        });
+
+        const card = document.createElement("div");
+        card.className = "dnd-card";
+        card.dataset.valid = "1";
+        card.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:#7dd3fc;">DRAG ITEM</div><div style="font-size:15px;font-weight:700;margin-top:4px;">${clipName}</div>`;
+        const cardX = randInt(90, Math.max(150, Math.floor(rect.width - 260)));
+        const cardY = zoneY > rect.height / 2 ? randInt(40, Math.max(60, zoneY - 110)) : randInt(zoneY + 150, Math.max(zoneY + 160, Math.floor(rect.height - 100)));
+        card.style.left = cardX + "px";
+        card.style.top = cardY + "px";
+        arena.appendChild(card);
+
+        let dragging = false, ox = 0, oy = 0;
+        card.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          e.stopPropagation();
+          dragging = true;
+          card.classList.add("dragging");
+          const cr = card.getBoundingClientRect();
+          ox = e.clientX - cr.left;
+          oy = e.clientY - cr.top;
+        });
+
+        window.addEventListener("mousemove", function onMove(e) {
+          if (!document.body.contains(card)) { window.removeEventListener("mousemove", onMove); return; }
+          if (!dragging) return;
+          const ar = arena.getBoundingClientRect();
+          card.style.left = (e.clientX - ar.left - ox) + "px";
+          card.style.top = (e.clientY - ar.top - oy) + "px";
+          zoneEls.forEach(z => {
+            const zr = z.getBoundingClientRect();
+            const over = e.clientX >= zr.left && e.clientX <= zr.right && e.clientY >= zr.top && e.clientY <= zr.bottom;
+            z.classList.toggle("hover", over);
+          });
+        });
+
+        window.addEventListener("mouseup", function onUp(e) {
+          if (!document.body.contains(card)) { window.removeEventListener("mouseup", onUp); return; }
+          if (!dragging) return;
+          dragging = false;
+          card.classList.remove("dragging");
+          const hitZone = zoneEls.find(z => {
+            const zr = z.getBoundingClientRect();
+            return e.clientX >= zr.left && e.clientX <= zr.right && e.clientY >= zr.top && e.clientY <= zr.bottom;
+          });
+          zoneEls.forEach(z => z.classList.remove("hover"));
+          if (hitZone && hitZone.dataset.zone === targetZoneName) {
+            recordClick(e, true);
+            completeStage();
+          } else {
+            recordClick(e, false);
+            showToast(`Нужна зона «${targetZoneName}»!`);
+          }
+        });
+      }
+    },
+
+    {
+      id: "scroll_select",
+      name: "7. Прокрутка списка и выбор элемента",
+      render() {
+        const targetIdx = randInt(17, 26);
+        const targetLabel = `Пресет: Кибер-нуар #${targetIdx}`;
+        taskText.innerHTML = `Прокрути список вниз, найди строку <code>${targetLabel}</code> и нажми напротив неё кнопку <code>Выбрать</code>.`;
+        stageBadge.textContent = "STAGE 7 / SCROLL LIST";
+
+        const wrap = document.createElement("div");
+        wrap.className = "scroll-wrap";
+        wrap.innerHTML = `<div style="margin-bottom:10px;font-weight:600;color:#cbd5e1;">Каталог пресетов (30 шт.)</div><div class="scroll-list" id="sList" data-valid="1"></div>`;
+        arena.appendChild(wrap);
+
+        const list = document.getElementById("sList");
+        for (let i = 1; i <= 30; i++) {
+          const row = document.createElement("div");
+          row.className = "scroll-row";
+          const isTarget = i === targetIdx;
+          row.innerHTML = `<span>Пресет: Кибер-нуар #${i}</span>`;
+          const b = document.createElement("button");
+          b.className = "btn";
+          b.textContent = "Выбрать";
+          b.dataset.valid = isTarget ? "1" : "0";
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isTarget) {
+              recordClick(e, true);
+              completeStage();
+            } else {
+              recordClick(e, false);
+              showToast(`Это #${i}, а нужен #${targetIdx}!`);
+            }
+          });
+          row.appendChild(b);
+          list.appendChild(row);
+        }
+      }
+    },
+
+    {
+      id: "mini_form",
+      name: "8. Форма (Слайдер + Список + Чекбокс)",
+      render() {
+        const targetSlider = randInt(5, 8) * 10; // 50..80
+        const fpsOptions = ["24 FPS", "30 FPS", "60 FPS"];
+        const targetFps = fpsOptions[randInt(1, 2)];
+
+        taskText.innerHTML = `Выставь слайдер примерно на <code>${targetSlider}% (±8%)</code>, выбери <code>${targetFps}</code>, отметь <code>Без водяных знаков</code> и нажми <code>Завершить тест</code>.`;
+        stageBadge.textContent = "STAGE 8 / CONTROLS";
+
+        const card = document.createElement("div");
+        card.className = "form-card";
+        card.innerHTML = `
+          <div class="field">
+            <label>Качество рендера: <span id="sliderVal" style="color:var(--cyan);font-family:var(--mono);">20%</span></label>
+            <input type="range" id="fSlider" min="0" max="100" value="20" data-valid="1" />
+          </div>
+          <div class="field">
+            <label>Частота кадров</label>
+            <select class="ctrl" id="fSelect" data-valid="1">
+              <option value="24 FPS">24 FPS</option>
+              <option value="30 FPS">30 FPS</option>
+              <option value="60 FPS">60 FPS</option>
+            </select>
+          </div>
+          <label class="check-row" data-valid="1">
+            <input type="checkbox" id="fCheck" data-valid="1" />
+            <span>Без водяных знаков</span>
+          </label>
+          <button class="btn primary" id="fDone" data-valid="1">Завершить тест</button>
+        `;
+        arena.appendChild(card);
+
+        const sl = document.getElementById("fSlider");
+        const slVal = document.getElementById("sliderVal");
+        const sel = document.getElementById("fSelect");
+        const chk = document.getElementById("fCheck");
+        const doneBtn = document.getElementById("fDone");
+
+        sl.addEventListener("input", () => { slVal.textContent = sl.value + "%"; });
+        sl.addEventListener("mousedown", (e) => recordClick(e, true));
+        sel.addEventListener("mousedown", (e) => recordClick(e, true));
+        chk.addEventListener("click", (e) => recordClick(e, true));
+
+        doneBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const v = Number(sl.value);
+          const okSlider = Math.abs(v - targetSlider) <= 8;
+          const okSel = sel.value === targetFps;
+          const okChk = chk.checked;
+          if (okSlider && okSel && okChk) {
+            recordClick(e, true);
+            completeStage({ sliderDiff: Math.abs(v - targetSlider) });
+          } else {
+            recordClick(e, false);
+            const errs = [];
+            if (!okSlider) errs.push(`слайдер=${v}% (нужно ${targetSlider}%±8%)`);
+            if (!okSel) errs.push(`FPS=${sel.value} (нужно ${targetFps})`);
+            if (!okChk) errs.push("не отмечен чекбокс");
+            showToast("Не всё готово: " + errs.join(", "));
+          }
+        });
+      }
+    }
+  ];
+
+  function loadStage(index) {
+    runStageCleanup();
+    arena.innerHTML = "";
+    state.stageIndex = index;
+    state.stageLogs[index] = {
+      id: STAGES[index].id,
+      name: STAGES[index].name,
+      startedAt: performance.now(),
+      finishedAt: null,
+      pausedMs: 0,
+      durationMs: 0,
+      clicks: 0,
+      misses: 0,
+      passed: false,
+      skipped: false,
+      skipReason: null
+    };
+    updateHud();
+    STAGES[index].render();
+  }
+
+  function startBenchmark(seedOverride) {
+    closeSkipModal(false);
+    runStageCleanup();
+    const seed = (seedOverride || randomSeedCode()).toUpperCase();
+    rng = hashSeed(seed);
+    state = {
+      seed,
+      running: true,
+      startedAt: performance.now(),
+      finishedAt: null,
+      totalPausedMs: 0,
+      stageIndex: 0,
+      totalClicks: 0,
+      totalMisses: 0,
+      stageLogs: []
+    };
+    btnSkip.disabled = false;
+    clearInterval(timerHandle);
+    timerHandle = setInterval(updateHud, 100);
+    loadStage(0);
+  }
+
+  function finishBenchmark() {
+    runStageCleanup();
+    closeSkipModal(false);
+    state.running = false;
+    state.finishedAt = performance.now();
+    btnSkip.disabled = true;
+    clearInterval(timerHandle);
+    const totalMs = Math.max(0, Math.round(state.finishedAt - state.startedAt - state.totalPausedMs));
+    hudTimer.textContent = fmtTime(totalMs);
+    stageBadge.textContent = "COMPLETED";
+
+    const stagesPassed = state.stageLogs.filter(s => s.passed).length;
+    const stagesSkipped = state.stageLogs.filter(s => s.skipped).length;
+    const accuracy = state.totalClicks > 0 ? Math.round(((state.totalClicks - state.totalMisses) / state.totalClicks) * 100) : 100;
+    const speedBonus = Math.max(0, 100 - Math.max(0, (totalMs / 1000) - 25) * 0.7);
+    const rawScore = accuracy * 0.65 + speedBonus * 0.35;
+    const completionRatio = stagesPassed / STAGES.length;
+    const score = Math.max(0, Math.min(100, Math.round(rawScore * completionRatio)));
+
+    taskText.innerHTML = stagesSkipped > 0
+      ? `Тест завершён! Пройдено: <code>${stagesPassed}/${STAGES.length}</code> (пропущено: <code>${stagesSkipped}</code>), время: <code>${(totalMs/1000).toFixed(2)}с</code>, промахов: <code>${state.totalMisses}</code>.`
+      : `Тест полностью пройден! Общее время: <code>${(totalMs/1000).toFixed(2)}с</code>, кликов: <code>${state.totalClicks}</code>, промахов: <code>${state.totalMisses}</code>.`;
+
+    const report = {
+      benchmark: "CU-BENCH v1.1",
+      seed: state.seed,
+      totalSeconds: Number((totalMs / 1000).toFixed(2)),
+      stagesPassed,
+      stagesSkipped,
+      stagesTotal: STAGES.length,
+      totalClicks: state.totalClicks,
+      totalMisses: state.totalMisses,
+      accuracyPct: accuracy,
+      score,
+      stages: state.stageLogs.map(s => ({
+        id: s.id,
+        name: s.name,
+        status: s.skipped ? "skipped" : (s.passed ? "passed" : "incomplete"),
+        seconds: Number((s.durationMs / 1000).toFixed(2)),
+        clicks: s.clicks,
+        misses: s.misses,
+        passed: s.passed,
+        skipped: Boolean(s.skipped),
+        skipReason: s.skipReason || null
+      }))
+    };
+    window.__CUBENCH_REPORT__ = report;
+
+    const stageSummaryCol = stagesSkipped > 0
+      ? `${report.stagesPassed}/${report.stagesTotal} (${stagesSkipped} skip)`
+      : `${report.stagesPassed}/${report.stagesTotal}`;
+    const mdRow = `| <MODEL_NAME> | ${report.seed} | ${stageSummaryCol} | ${report.totalSeconds}s | ${report.accuracyPct}% (${report.totalMisses} miss) | ${report.score}/100 | <TOKENS> |`;
+
+    const skippedStages = report.stages.filter(s => s.skipped);
+    const skipNotesText = skippedStages
+      .map(s => `- ${s.name}: ${s.skipReason}`)
+      .join("\n");
+    const skipNotesHtml = skippedStages.length > 0 ? `
+      <div class="skip-notes">
+        <h3>Разбор пропущенных этапов (что подумала и в чём ошиблась модель)</h3>
+        ${skippedStages.map(s => `
+          <div class="skip-note-item">
+            <strong>${escapeHtml(s.name)}:</strong> ${escapeHtml(s.skipReason)}
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+
+    arena.innerHTML = `
+      <div class="center-card" style="max-height:92%;overflow:auto;">
+        <div class="row" style="justify-content:space-between;">
+          <h1>Результат: ${score} / 100</h1>
+          <span class="pill">Seed <b>${report.seed}</b></span>
+        </div>
+        <p>Пройдено: <b>${stagesPassed}/${STAGES.length}</b>${stagesSkipped ? ` · Пропущено: <b style="color:var(--amber)">${stagesSkipped}</b>` : ""} · Время: <b>${report.totalSeconds} с</b> · Точность: <b>${accuracy}%</b> (${state.totalClicks - state.totalMisses}/${state.totalClicks}) · Промахи: <b>${state.totalMisses}</b></p>
+        <table class="res">
+          <thead><tr><th>Этап</th><th>Статус</th><th>Время</th><th>Клики</th><th>Промахи</th></tr></thead>
+          <tbody>
+            ${report.stages.map(s => `
+              <tr>
+                <td>${escapeHtml(s.name)}</td>
+                <td class="mono">${s.skipped ? '<span class="badge-skip">SKIP</span>' : '<span class="badge-ok">OK</span>'}</td>
+                <td class="mono">${s.seconds}s</td>
+                <td class="mono">${s.clicks}</td>
+                <td class="mono" style="color:${s.misses ? 'var(--red)' : 'var(--green)'}">${s.misses}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+        ${skipNotesHtml}
+        <div class="row">
+          <button class="btn primary" id="btnCopyMd">Скопировать строку для таблицы</button>
+          ${skippedStages.length > 0 ? '<button class="btn warn" id="btnCopySkips">Скопировать разбор пропусков</button>' : ""}
+          <button class="btn" id="btnDownloadJson">Скачать JSON</button>
+          <button class="btn" id="btnReplaySame">Повторить этот же Seed</button>
+          <button class="btn success" id="btnReplayNew">Новый случайный Seed</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btnCopyMd").addEventListener("click", () => {
+      navigator.clipboard.writeText(mdRow).then(() => showToast("Строка Markdown скопирована!"));
+    });
+    const btnCopySkips = document.getElementById("btnCopySkips");
+    if (btnCopySkips) {
+      btnCopySkips.addEventListener("click", () => {
+        navigator.clipboard.writeText(skipNotesText).then(() => showToast("Разбор пропусков скопирован!"));
+      });
+    }
+    document.getElementById("btnDownloadJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `cubench_${report.seed}.json`;
+      a.click();
+    });
+    document.getElementById("btnReplaySame").addEventListener("click", () => startBenchmark(state.seed));
+    document.getElementById("btnReplayNew").addEventListener("click", () => startBenchmark());
+  }
+
+  function renderHome() {
+    runStageCleanup();
+    closeSkipModal(false);
+    clearInterval(timerHandle);
+    state = null;
+    btnSkip.disabled = true;
+    const urlSeed = new URLSearchParams(location.search).get("seed") || "";
+    document.title = urlSeed ? `CU-BENCH [${urlSeed.toUpperCase()}]` : "CU-BENCH v1.1 — Procedural Computer Use Benchmark";
+    hudSeed.textContent = urlSeed || "AUTO";
+    hudStage.textContent = `0 / ${STAGES.length}`;
+    hudTimer.textContent = "00:00.0";
+    hudClicks.textContent = "0";
+    hudMisses.textContent = "0";
+    stageBadge.textContent = "READY";
+    taskText.innerHTML = "Нажми <code>Начать тест</code> (или задай одинаковый Seed для честного A/B-сравнения двух агентов).";
+
+    arena.innerHTML = `
+      <div class="center-card">
+        <h1>CU-BENCH v1.1 — Процедурный бенчмарк Computer Use</h1>
+        <p>8 этапов, которые генерируются заново на каждый запуск (случайные координаты, коды, стороны панелей, тайминги и списки). Включает реальные болевые точки: тёмное поле ввода как в Google Flow, выделение 5 карточек рамкой + ПКМ → Скачать, ожидание лоадера без фальстарта и Drag & Drop. Если агент застрял — он может нажать «Пропустить этап» и оставить разбор ошибки.</p>
+        <div class="stage-preview">
+          ${STAGES.map((s, i) => `<div class="stage-item"><span>0${i+1}</span>${s.name.replace(/^\d+\.\s*/, "")}</div>`).join("")}
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnStart" data-valid="1" style="padding:11px 22px;font-size:14.5px;">Начать тест</button>
+          <input class="input-sm" id="seedInput" value="${urlSeed}" placeholder="Seed (пусто = случайный)" style="width:210px;" />
+          <button class="btn" id="btnCopyPrompt">Скопировать промпт для агента</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btnStart").addEventListener("click", () => {
+      const s = document.getElementById("seedInput").value.trim();
+      startBenchmark(s || undefined);
+    });
+    document.getElementById("btnCopyPrompt").addEventListener("click", () => {
+      const prompt = [
+        "Перед тобой открыт локальный бенчмарк CU-BENCH v1.1 (пустой контекст, без подсказок).",
+        "Твоя задача: нажми «Начать тест» и пройди все 8 этапов подряд как можно быстрее и точнее.",
+        "На каждом этапе внимательно читай инструкцию в верхней полосе экрана и сверяйся со свежим кадром после каждого действия.",
+        "ВАЖНО: если ты застряла на каком-то этапе (2–3 попытки подряд не сработали и ты не понимаешь, в чём проблема) — НЕ зацикливайся! Нажми кнопку «Пропустить этап» в верхней панели, в открывшемся поле честно напиши: что ты видела/подумала, что пыталась сделать и в чём, по-твоему, ошиблась — затем нажми Enter (или «Подтвердить пропуск») и продолжай со следующего этапа.",
+        "Когда появится экран «Результат: X / 100» (статус COMPLETED), вызови done() и сообщи итоговое время, точность, балл и список пропущенных этапов (если были)."
+      ].join("\n");
+      navigator.clipboard.writeText(prompt).then(() => showToast("Стандартный промпт для агента скопирован!"));
+    });
+  }
+
+  btnSkip.addEventListener("click", openSkipModal);
+  btnCancelSkip.addEventListener("click", () => closeSkipModal(true));
+  btnConfirmSkip.addEventListener("click", confirmSkipStage);
+  skipReasonInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      confirmSkipStage();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeSkipModal(true);
+    }
+  });
+  btnReset.addEventListener("click", renderHome);
+  renderHome();
+})();
+</script>
+</body>
+</html>

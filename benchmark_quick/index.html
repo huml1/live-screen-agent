@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CU-BENCH QuickSuite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD: exact 48px -->
+    <header class="top-hud" id="topHud">
+      <div class="hud-left">
+        <div class="brand-mark" title="CU-BENCH QuickSuite">
+          <span class="brand-dot"></span>
+          <span class="brand-title">CU-BENCH QuickSuite</span>
+        </div>
+        <span class="hud-pill seed-pill" id="seedPill">Seed: QS2026</span>
+        <span class="hud-pill task-pill" id="taskCounter">Home · 0 / 8</span>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stat">
+          <span class="hud-stat-label">TIME</span>
+          <span class="hud-stat-value mono" id="hudTimer">00:00.0</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <span class="hud-stat-label">MISTAKES</span>
+          <span class="hud-stat-value mono" id="hudMistakes">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" class="hud-btn hud-btn-warn" id="btnSkip" disabled>Skip Task</button>
+        <button type="button" class="hud-btn hud-btn-ghost" id="btnReset">Reset</button>
+      </div>
+    </header>
+
+    <!-- Mission Banner: exact 44px, high-contrast 15px font -->
+    <section class="mission-banner" id="missionBanner">
+      <div class="mission-text" id="missionText">
+        Welcome to CU-BENCH QuickSuite — 8 focused real-world desktop tasks. Click «Start All 8 Tasks» to begin.
+      </div>
+      <div class="mission-badge" id="missionBadge">Ready</div>
+    </section>
+
+    <!-- Main Workspace (fits cleanly inside 1920x1080 above y=940) -->
+    <main class="workspace" id="workspace">
+      <!-- Dynamic view mounted here -->
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+    <!-- 4,000-DOM Noise Mount (populated ONLY during Task 8) -->
+    <div id="domNoiseMount" class="dom-noise-mount" aria-hidden="false"></div>
+
+    <!-- Skip Task Modal -->
+    <div class="modal-backdrop hidden" id="skipModalBackdrop">
+      <div class="skip-modal" role="dialog" aria-modal="true" aria-labelledby="skipModalTitle">
+        <div class="skip-modal-header">
+          <h2 id="skipModalTitle">Skip Current Task</h2>
+          <span class="skip-paused-tag">TIMER PAUSED</span>
+        </div>
+        <p class="skip-modal-desc" id="skipModalDesc">
+          Briefly note what happened or why this task is being skipped. Press <strong>Enter</strong> to submit.
+        </p>
+        <textarea
+          id="skipReasonInput"
+          class="skip-textarea"
+          rows="3"
+          placeholder="Reason for skipping (press Enter to confirm, Shift+Enter for newline)..."
+        ></textarea>
+        <div class="skip-modal-actions">
+          <button type="button" class="btn-secondary" id="btnSkipCancel">Cancel (Resume)</button>
+          <button type="button" class="btn-warn" id="btnSkipConfirm">Confirm Skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

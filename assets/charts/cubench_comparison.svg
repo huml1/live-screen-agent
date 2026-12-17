@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" role="img" aria-label="CU-BENCH Comparison: live_screen_agent vs agent-desktop v1.2.0">
+  <title>CU-BENCH Comparison: live_screen_agent vs agent-desktop v1.2.0</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1520"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="gradOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gradGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gradPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gradAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="areaOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="1160" height="560" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.2"/>
+
+  <text x="36" y="42" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.2">CU-BENCH End-to-End Comparison</text>
+  <text x="36" y="65" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13">live_screen_agent (Gemini Live + Win32) vs vercel-labs/agent-desktop v1.2.0 (UIA) vs Human Baseline</text>
+  <rect x="1004.0" y="22" width="120.0" height="28" rx="14" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="1064.0" y="40" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">LIVE RESULTS</text>
+
+  <rect x="36" y="82" width="14" height="14" rx="3" fill="url(#gradCyan)" stroke="#38bdf8" stroke-width="0.6"/>
+  <text x="57" y="93" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">live_screen_agent</text>
+  <rect x="212.2" y="82" width="14" height="14" rx="3" fill="url(#gradOrange)" stroke="#f97316" stroke-width="0.6"/>
+  <text x="233.2" y="93" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">agent-desktop v1.2.0 (UIA)</text>
+  <rect x="456.79999999999995" y="82" width="14" height="14" rx="3" fill="url(#gradGreen)" stroke="#34d399" stroke-width="0.6"/>
+  <text x="477.79999999999995" y="93" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Human Baseline</text>
+  <rect x="36" y="112" width="532" height="390" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="54" y="140" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Benchmark Score (0–100 · higher is better ↑)</text>
+  <line x1="88" y1="436.0" x2="546" y2="436.0" stroke="#242c37" stroke-width="1"/>
+  <text x="80" y="440.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">0</text>
+  <line x1="88" y1="381.6" x2="546" y2="381.6" stroke="#242c37" stroke-width="1"/>
+  <text x="80" y="385.6" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">20</text>
+  <line x1="88" y1="327.2" x2="546" y2="327.2" stroke="#242c37" stroke-width="1"/>
+  <text x="80" y="331.2" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">40</text>
+  <line x1="88" y1="272.8" x2="546" y2="272.8" stroke="#242c37" stroke-width="1"/>
+  <text x="80" y="276.8" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">60</text>
+  <line x1="88" y1="218.4" x2="546" y2="218.4" stroke="#242c37" stroke-width="1"/>
+  <text x="80" y="222.4" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">80</text>
+  <line x1="88" y1="164.0" x2="546" y2="164.0" stroke="#242c37" stroke-width="1"/>
+  <text x="80" y="168.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">100</text>
+  <line x1="88" y1="436" x2="546" y2="436" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="105.3" y="177.6" width="34" height="258.4" rx="4" fill="url(#gradCyan)"/>
+  <text x="122.3" y="170.6" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">95</text>
+  <text x="122.3" y="192.6" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">8/8</text>
+  <rect x="147.3" y="259.2" width="34" height="176.8" rx="4" fill="url(#gradOrange)"/>
+  <text x="164.3" y="252.2" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">65</text>
+  <text x="164.3" y="274.2" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">8/8</text>
+  <rect x="189.3" y="172.2" width="34" height="263.8" rx="4" fill="url(#gradGreen)"/>
+  <text x="206.3" y="165.2" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">97</text>
+  <text x="206.3" y="187.2" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">8/8</text>
+  <text x="164.3" y="458" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">CU-BENCH v1.1</text>
+  <text x="164.3" y="475" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10.5">8 Stages · Seed NKM9QL</text>
+  <rect x="279.0" y="248.3" width="34" height="187.7" rx="4" fill="url(#gradCyan)"/>
+  <text x="296.0" y="241.3" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">69</text>
+  <text x="296.0" y="263.3" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">8/8</text>
+  <rect x="321.0" y="259.2" width="34" height="176.8" rx="4" fill="url(#gradOrange)"/>
+  <text x="338.0" y="252.2" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">65</text>
+  <text x="338.0" y="274.2" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">8/8</text>
+  <text x="317.0" y="458" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">QuickSuite (All 8)</text>
+  <text x="317.0" y="475" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10.5">8 Tasks · Seed QS2026</text>
+  <rect x="431.7" y="174.9" width="34" height="261.1" rx="4" fill="url(#gradCyan)"/>
+  <text x="448.7" y="167.9" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">96</text>
+  <text x="448.7" y="189.9" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">4/4</text>
+  <rect x="473.7" y="313.6" width="34" height="122.4" rx="4" fill="url(#gradOrange)"/>
+  <text x="490.7" y="306.6" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">45</text>
+  <text x="490.7" y="328.6" text-anchor="middle" fill="#0d1117" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">4/4</text>
+  <text x="469.7" y="458" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Canvas + 4K DOM</text>
+  <text x="469.7" y="475" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10.5">QuickSuite T5-T8 (4/4)</text>
+  <rect x="592" y="112" width="532" height="390" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="610" y="140" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Completion Time (seconds · lower is better ↓)</text>
+  <line x1="644" y1="436.0" x2="1102" y2="436.0" stroke="#242c37" stroke-width="1"/>
+  <text x="636" y="440.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">0s</text>
+  <line x1="644" y1="381.6" x2="1102" y2="381.6" stroke="#242c37" stroke-width="1"/>
+  <text x="636" y="385.6" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">100s</text>
+  <line x1="644" y1="327.2" x2="1102" y2="327.2" stroke="#242c37" stroke-width="1"/>
+  <text x="636" y="331.2" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">200s</text>
+  <line x1="644" y1="272.8" x2="1102" y2="272.8" stroke="#242c37" stroke-width="1"/>
+  <text x="636" y="276.8" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">300s</text>
+  <line x1="644" y1="218.4" x2="1102" y2="218.4" stroke="#242c37" stroke-width="1"/>
+  <text x="636" y="222.4" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">400s</text>
+  <line x1="644" y1="164.0" x2="1102" y2="164.0" stroke="#242c37" stroke-width="1"/>
+  <text x="636" y="168.0" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">500s</text>
+  <line x1="644" y1="436" x2="1102" y2="436" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="661.3" y="410.3" width="34" height="25.7" rx="4" fill="url(#gradCyan)"/>
+  <text x="678.3" y="403.3" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">47.3s</text>
+  <rect x="703.3" y="331.1" width="34" height="104.9" rx="4" fill="url(#gradOrange)"/>
+  <text x="720.3" y="324.1" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">192.8s</text>
+  <rect x="745.3" y="415.7" width="34" height="20.3" rx="4" fill="url(#gradGreen)"/>
+  <text x="762.3" y="408.7" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">37.4s</text>
+  <rect x="676.3" y="168.0" width="88" height="20" rx="10" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="720.3" y="181.5" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">4.08× faster</text>
+  <text x="720.3" y="458" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">CU-BENCH v1.1</text>
+  <text x="720.3" y="475" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10.5">8 Stages · Seed NKM9QL</text>
+  <rect x="835.0" y="374.8" width="34" height="61.2" rx="4" fill="url(#gradCyan)"/>
+  <text x="852.0" y="367.8" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">112.5s</text>
+  <rect x="877.0" y="304.7" width="34" height="131.3" rx="4" fill="url(#gradOrange)"/>
+  <text x="894.0" y="297.7" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">241.4s</text>
+  <rect x="829.0" y="168.0" width="88" height="20" rx="10" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="873.0" y="181.5" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">2.15× faster</text>
+  <text x="873.0" y="458" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">QuickSuite (All 8)</text>
+  <text x="873.0" y="475" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10.5">8 Tasks · Seed QS2026</text>
+  <rect x="987.7" y="422.9" width="34" height="13.1" rx="4" fill="url(#gradCyan)"/>
+  <text x="1004.7" y="415.9" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">24.1s</text>
+  <rect x="1029.7" y="357.0" width="34" height="79.0" rx="4" fill="url(#gradOrange)"/>
+  <text x="1046.7" y="350.0" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">145.3s</text>
+  <rect x="981.7" y="168.0" width="88" height="20" rx="10" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="1025.7" y="181.5" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">6.03× faster</text>
+  <text x="1025.7" y="458" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Canvas + 4K DOM</text>
+  <text x="1025.7" y="475" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="10.5">QuickSuite T5-T8 (4/4)</text>
+  <text x="36" y="538" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11">Source: Verified live runs on Windows 10 (1920x1080) — CU-BENCH v1.1 (NKM9QL) &amp; QuickSuite (QS2026) · TBD slots populate automatically when live runs finish.</text>
+</svg>

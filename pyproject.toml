@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-screen-agent"
+version = "8.0.0"
+description = "Real-time vision-first Windows Computer-Use agent powered by Gemini 4 Live, Gemini Decision 2, Dual-Live 1080p Twin, and Win32 SendInput — with CU-BENCH v1/v2/v3 benchmark suites."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "huml1" }]
+keywords = [
+    "computer-use",
+    "gemini-live",
+    "gemini-decision-2",
+    "desktop-automation",
+    "windows",
+    "ai-agent",
+    "skydive",
+    "benchmark",
+]
+dependencies = [
+    "google-genai>=3.9.0",
+    "mss>=9.0.1",
+    "pillow>=10.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+live-screen-agent = "live_agent:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

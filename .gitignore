@@ -1,0 +1,41 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local run logs, screenshots, debug captures & backups (may contain personal desktop frames)
+runs/
+backups/
+debug_grid_frame.jpg
+manual_snap.jpg
+benchmarks/results/*.jpg
+benchmarks/results/*.png
+*.log
+
+# Personal workflow scratch files & internal agent logs
+batch_5_payload.txt
+flow_5_prompts.txt
+run_flow_test.bat
+PROJECT_STATE.md
+CHANGELOG.md
+advisor.py
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

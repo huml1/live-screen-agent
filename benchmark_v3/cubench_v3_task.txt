@@ -1,0 +1,13 @@
+Перед тобой открыт локальный бенчмарк CU-BENCH v3.0 — Visual & Spatial Gauntlet (пустой контекст).
+Your goal: click «Запустить все 6 треков» (Start All 6 Tracks) and complete all 6 realistic visual/spatial desktop tracks in order as fast and accurately as possible:
+- Трек 1 — NodeFlow Visual Graph Editor (Canvas): соедини проводами порты Input Frame OUT → Upscale 4x IN и Upscale 4x OUT → Export PNG IN, выдели и удали красный Corrupt Node (Delete или 🗑 Delete Node), нажми ▶ Run Pipeline на холсте.
+- Трек 2 — GeoDispatch Live Fleet Map: закрой жёлтый баннер Dismiss Notice (или нажми Start Routing в clean), на карте кликни DEPOT A → WAYPOINT C → HUB B в обход красной HAZARD ZONE, назначь зелёную READY-машину с нужным кодом (Assign) и нажми Confirm Dispatch.
+- Трек 3 — ColorCut NLE & Color Grading Studio (Canvas): перетащи/кликни таймлайн к бирюзовой метке (MARKER LOCKED), нажми ✂ Split на тулбаре холста, кликни/перетяни точку в верхний правый сектор WARM AMBER на Color Wheel, нажми Export 60 FPS и дождись 100% на полосе рендера (2.5s).
+- Трек 4 — AlphaChart Financial Terminal: кликни по высокой красной свече SPIKE на графике, считай точную цену с тултипа, введи её в Alert Price, выбери Spike Guard в кастомном списке Trigger Mode и нажми Arm Alert.
+- Трек 5 — Legacy ERP DOM Torture (3,500+ DOM / 60 rows): закрой куки-баннер и чат поддержки снизу, найди оранжевую строку OVERDUE с целевым Invoice ID, нажми ✏️, переключи статус на Approved → Save, затем нажми Finalize Batch.
+- Трек 6 — Turbo Batch Control Panel: введи код деплоя, выстави Boost ≥ 80%, включи оба тумблера GPU Turbo и Zero-Copy, выбери чип RTX-3060 и нажми Deploy Now.
+
+На каждом треке внимательно читай синюю строку задания сверху (y=44..92) и следи за зелёными галочками подцелей справа в ней.
+If any blocking notice, cookie bar, or support chat widget covers a button — dismiss/close it first.
+ВАЖНО: если ты застрял(а) на каком-то треке (3 попытки подряд не сработали и непонятно почему) — НЕ зацикливайся! Нажми «Пропустить трек» в верхней панели, честно опиши, что видел(а), что делал(а) и почему не вышло, затем нажми Enter (или «Подтвердить пропуск») и переходи к следующему треку.
+Когда появится финальный экран «Результат: X / 100» (статус COMPLETED), заверши задачу (done) с итоговым временем, треками/подцелями, ошибками, баллом (0–100) и кратким разбором пропусков (если были).

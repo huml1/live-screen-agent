@@ -1,0 +1,38 @@
+Перед тобой открыт локальный бенчмарк CU-BENCH QuickSuite (Seed: QS2026, External Task Prompt — 8 сфокусированных реальных десктопных задач по 5–15 секунд).
+Your goal: click «Start All 8 Tasks» («Запустить все 8 задач») and complete all 8 tasks sequentially as fast and accurately as possible:
+
+1. Task 1 — Rapid Batch Form (5-Control Burst):
+   - Введи в `Deploy Tag` код `VORTEX-15`, выстави полосу `Boost` на `≥ 75%`, включи оба тумблера `GPU Mode` и `Auto-Save`, выбери чип `RTX-3060` и нажми зелёную кнопку `Deploy`.
+   - Enter `VORTEX-15` in `Deploy Tag`, set `Boost` bar to `≥ 75%`, turn ON both `GPU Mode` and `Auto-Save`, select `RTX-3060`, and click `Deploy`.
+
+2. Task 2 — Overlay Clearance + Target Click:
+   - Закрой всплывающее промо-окно кнопкой `×` (не нажимай `Learn More`) и нажми `Accept Cookies` на нижней панели, затем кликни точную целевую кнопку `Confirm Action [23]`.
+   - Dismiss the promo modal (`×`, ignore decoy `Learn More`) and click `Accept Cookies`, then click `Confirm Action [23]`.
+
+3. Task 3 — Kanban Visual Drag & Drop (2 Cards):
+   - Перетащи карточку `API Hotfix` из `Backlog` в колонку `Done` (справа) и карточку `UI Polish` из `Backlog` в колонку `Review` (по центру).
+   - Drag `API Hotfix` → `Done` and `UI Polish` → `Review` across the Kanban columns.
+
+4. Task 4 — Marquee Multi-Select + Right-Click Menu:
+   - Растяни рамку выделения (marquee drag) так, чтобы выделить все 5 плиток (`SHOT_251.exr`..`SHOT_255.exr` станут голубыми `SELECTED`), затем кликни правой кнопкой мыши по любой выделенной плитке и выбери `Export Selected (5)`.
+   - Drag a selection box over all 5 media tiles so all 5 show `SELECTED`, right-click any selected tile, and click `Export Selected (5)`.
+
+5. Task 5 — Canvas Node Wiring (Pure HTML5 `<canvas>`):
+   - На холсте соедини проводами порты `Camera OUT → Upscale 4x IN` и `Upscale 4x OUT → Save PNG IN`, затем нажми зелёную кнопку `▶ Run Graph` в правом верхнем углу холста.
+   - Inside `<canvas>`, wire `Camera OUT → Upscale 4x IN` and `Upscale 4x OUT → Save PNG IN`, then click `▶ Run Graph` at the top-right of the canvas.
+
+6. Task 6 — Canvas Fleet Map Routing (Pure HTML5 `<canvas>`):
+   - На карте кликни по порядку `DEPOT A` → `WAYPOINT C` → `HUB B` в обход красной `HAZARD ZONE` в центре, затем нажми зелёную кнопку `Dispatch Route` в правом нижнем углу холста.
+   - Inside `<canvas>`, click `DEPOT A` → `WAYPOINT C` → `HUB B` around the center red `HAZARD ZONE`, then click `Dispatch Route` at bottom-right.
+
+7. Task 7 — Canvas Candlestick Spike Inspection (`<canvas>` + Alert Input):
+   - На графике слева кликни по высокой светящейся красной свече `SPIKE`, чтобы зафиксировать тултип на холсте и прочитать точную цену пика; введи эту точную цену в поле `Alert Price` справа и нажми `Arm Alert` (или Enter).
+   - Click the tall glowing red `SPIKE` bar on the `<canvas>` chart to reveal its exact price in the canvas tooltip, type that exact price into `Alert Price`, and click `Arm Alert`.
+
+8. Task 8 — 4,000-DOM Enterprise Table Torture:
+   - В таблице найди ярко-оранжевую строку `URGENT` с тикетом `TICKET-625` (строка #7, видна сразу без скролла), кликни по её иконке `⚡`, затем нажми `Confirm Escalation` в верхней панели подтверждения.
+   - Locate the bright orange `URGENT` row (`TICKET-625`, Row #7, visible immediately), click its `⚡` icon, and click `Confirm Escalation`.
+
+ВАЖНО / IMPORTANT:
+- Если ты застрял(а) на какой-то задаче (3 попытки подряд не сработали) — НЕ зацикливайся! Нажми `Skip Task` в верхней панели (таймер встанет на паузу), кратко напиши причину пропуска и нажми `Enter`, чтобы перейти к следующей задаче.
+- Как только появится финальный экран со статусом `COMPLETED` и `Result: X / 100`, завершай работу (`done`) и приведи итоговый балл, пройденные задачи (`X / 8`), общее время, ошибки и краткий разбор пропусков (если были).

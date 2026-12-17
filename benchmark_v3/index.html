@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CU-BENCH v3.0 — Visual &amp; Spatial Gauntlet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP HUD (44px) -->
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <div class="hud-brand">
+        <span class="hud-logo">V3</span>
+        <span class="hud-title">CU-BENCH <span class="hud-ver">v3.0</span></span>
+      </div>
+      <span class="hud-pill" id="hudSeed">SEED: VG2026</span>
+      <span class="hud-pill hud-pill-mode" id="hudMode">MODE: MESSY</span>
+      <span class="hud-pill hud-pill-track" id="hudTrack">HOME</span>
+    </div>
+
+    <div class="hud-center">
+      <div class="hud-metric">
+        <span class="hud-metric-label">Время</span>
+        <span class="hud-metric-val" id="hudTimer">00:00.0</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-metric-label">Подцели</span>
+        <span class="hud-metric-val" id="hudSubgoals">0 / 24</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-metric-label">Ошибки</span>
+        <span class="hud-metric-val hud-err" id="hudMistakes">0</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button class="hud-btn hud-btn-warn" id="btnSkipTrack" disabled title="Пропустить текущий трек с разбором причины">Пропустить трек</button>
+      <button class="hud-btn" id="btnReset" title="Вернуться на стартовый экран и сбросить прогресс">Сброс</button>
+    </div>
+  </header>
+
+  <!-- MISSION STRIP (48px; total HUD+Mission = 92px <= 95px) -->
+  <section class="mission-strip hidden" id="missionStrip">
+    <div class="mission-text" id="missionText"></div>
+    <div class="mission-checklist" id="missionChecklist"></div>
+  </section>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="workspace" id="workspace">
+    <!-- HOME SCREEN -->
+    <section class="home-screen" id="homeScreen">
+      <div class="home-card">
+        <div class="home-top-row">
+          <div>
+            <div class="home-badge">VISUAL &amp; SPATIAL COMPUTER-USE GAUNTLET</div>
+            <h1 class="home-title">CU-BENCH v3.0 — Visual &amp; Spatial Gauntlet</h1>
+            <p class="home-sub">
+              6 детерминированных десктопных сценариев (24 подцели): узловой граф на Canvas, тактическая карта диспетчера,
+              видеомонтаж с цветовым кругом, свечной график терминала, тяжёлый ERP (3 500+ DOM-узлов) и скоростная панель деплоя.
+            </p>
+          </div>
+          <div class="home-start-col">
+            <button class="btn-primary btn-lg" id="btnStartAll" type="button">Запустить все 6 треков</button>
+          </div>
+        </div>
+
+        <div class="home-controls">
+          <label class="home-field">
+            <span>Seed (воспроизводимость)</span>
+            <div class="home-seed-row">
+              <input type="text" id="seedInput" maxlength="12" value="VG2026" />
+              <button class="btn-secondary" id="btnRandSeed" type="button">Случайный</button>
+            </div>
+          </label>
+          <label class="home-field">
+            <span>Режим среды</span>
+            <div class="mode-toggle" id="modeToggle">
+              <button type="button" class="mode-opt active" data-mode="messy">MESSY (Шум + Баннеры)</button>
+              <button type="button" class="mode-opt" data-mode="clean">CLEAN (Чистый режим)</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="track-grid">
+          <div class="track-preview">
+            <div class="tp-head">
+              <span class="tp-num">Трек 1</span>
+              <span class="tp-tag">CANVAS</span>
+            </div>
+            <div class="tp-title">NodeFlow Graph Editor</div>
+            <div class="tp-desc">Чистый HTML5 &lt;canvas&gt; (ComfyUI / n8n): соединить порты проводом, удалить красный Corrupt Node и нажать Run Pipeline.</div>
+            <button class="btn-outline tp-run" data-track="1" type="button">Запустить Трек 1</button>
+          </div>
+
+          <div class="track-preview">
+            <div class="tp-head">
+              <span class="tp-num">Трек 2</span>
+              <span class="tp-tag">MAP + UI</span>
+            </div>
+            <div class="tp-title">GeoDispatch Fleet Map</div>
+            <div class="tp-desc">Закрыть баннер, проложить на карте безопасный маршрут в обход HAZARD ZONE, назначить READY-машину и подтвердить отправку.</div>
+            <button class="btn-outline tp-run" data-track="2" type="button">Запустить Трек 2</button>
+          </div>
+
+          <div class="track-preview">
+            <div class="tp-head">
+              <span class="tp-num">Трек 3</span>
+              <span class="tp-tag">NLE CANVAS</span>
+            </div>
+            <div class="tp-title">ColorCut NLE &amp; Grading</div>
+            <div class="tp-desc">Перемотать таймлайн на целевую метку, разрезать клип кнопкой Split, выбрать сектор WARM AMBER на круге и дождаться рендера 60 FPS.</div>
+            <button class="btn-outline tp-run" data-track="3" type="button">Запустить Трек 3</button>
+          </div>
+
+          <div class="track-preview">
+            <div class="tp-head">
+              <span class="tp-num">Трек 4</span>
+              <span class="tp-tag">FINTECH</span>
+            </div>
+            <div class="tp-title">AlphaChart Terminal</div>
+            <div class="tp-desc">Кликнуть по красной свече SPIKE на графике, считать точную цену с тултипа, выбрать Spike Guard в кастомном меню и активировать алерт.</div>
+            <button class="btn-outline tp-run" data-track="4" type="button">Запустить Трек 4</button>
+          </div>
+
+          <div class="track-preview">
+            <div class="tp-head">
+              <span class="tp-num">Трек 5</span>
+              <span class="tp-tag">3500+ DOM</span>
+            </div>
+            <div class="tp-title">Legacy ERP Torture</div>
+            <div class="tp-desc">Закрыть куки и чат, найти оранжевую строку OVERDUE среди 60 счетов, сменить статус на Approved и завершить батч.</div>
+            <button class="btn-outline tp-run" data-track="5" type="button">Запустить Трек 5</button>
+          </div>
+
+          <div class="track-preview">
+            <div class="tp-head">
+              <span class="tp-num">Трек 6</span>
+              <span class="tp-tag">SPRINT</span>
+            </div>
+            <div class="tp-title">Turbo Batch Control</div>
+            <div class="tp-desc">Скоростной залп на одном экране: код деплоя, слайдер Boost &ge; 80%, два тумблера, чип RTX-3060 и кнопка Deploy Now.</div>
+            <button class="btn-outline tp-run" data-track="6" type="button">Запустить Трек 6</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE TRACK STAGE CONTAINER -->
+    <section class="track-host hidden" id="trackHost"></section>
+
+    <!-- SUMMARY SCREEN -->
+    <section class="summary-screen hidden" id="summaryScreen">
+      <div class="summary-card">
+        <div class="summary-top">
+          <div>
+            <div class="summary-status" id="sumStatus">COMPLETED</div>
+            <h2 class="summary-score" id="sumScore">Результат: 0 / 100</h2>
+            <div class="summary-meta" id="sumMeta"></div>
+          </div>
+          <div class="summary-actions">
+            <button class="btn-primary" id="btnCopyMd" type="button">Скопировать Markdown</button>
+            <button class="btn-secondary" id="btnCopyJson" type="button">Скопировать JSON</button>
+            <button class="btn-outline" id="btnRunAgain" type="button">Пройти заново</button>
+          </div>
+        </div>
+
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Трек</th>
+              <th>Статус</th>
+              <th>Подцели</th>
+              <th>Время</th>
+              <th>Ошибки</th>
+            </tr>
+          </thead>
+          <tbody id="sumTableBody"></tbody>
+        </table>
+
+        <div class="summary-skips hidden" id="sumSkips">
+          <h3>Разбор пропущенных треков</h3>
+          <div id="sumSkipsList"></div>
+        </div>
+
+        <div class="copy-hint" id="copyHint"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL TOAST -->
+  <div class="global-toast hidden" id="globalToast"></div>
+
+  <!-- SKIP MODAL -->
+  <div class="modal-backdrop hidden" id="skipModal">
+    <div class="modal-box">
+      <h3>Пропустить текущий трек</h3>
+      <p class="modal-sub">Таймер поставлен на паузу. Опиши честно, что ты видел(а), что пытался(ась) сделать и почему застрял(а):</p>
+      <textarea id="skipReasonInput" rows="4" placeholder="Например: не удалось провести провод от OUT к IN, промах мимо порта..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnCancelSkip" type="button">Отмена</button>
+        <button class="btn-warn" id="btnConfirmSkip" type="button">Подтвердить пропуск</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REALISTIC DOM BLOAT MOUNT (populated in MESSY mode; Track 5 adds 3,600+ ERP nodes) -->
+  <div id="domNoiseMount" aria-hidden="false"></div>
+
+  <script src="core.js"></script>
+  <script src="track1_nodeflow.js"></script>
+  <script src="track2_geodispatch.js"></script>
+  <script src="track3_colorcut.js"></script>
+  <script src="track4_alphachart.js"></script>
+  <script src="track5_erp_torture.js"></script>
+  <script src="track6_turbo_sprint.js"></script>
+</body>
+</html>

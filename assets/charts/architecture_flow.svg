@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="Live Screen Agent v8.0 Architecture">
+  <title>Live Screen Agent v8.0 Architecture</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1520"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="gradOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gradGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gradPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gradAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="areaOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+    </linearGradient>
+    
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b949e"/>
+    </marker>
+    
+  </defs>
+  <rect width="1200" height="680" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.2"/>
+
+  <text x="36" y="42" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.2">Live Screen Agent v8.0 — Dual-Live Auto-Compact Architecture</text>
+  <text x="36" y="65" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13">Zero-UIA Real-Time Windows Computer Use · Gemini 4 Live Pilot + Win32 SendInput + Decision 2 Multi-Probe + Fresh Twin</text>
+  <rect x="940.4" y="22" width="223.6" height="28" rx="14" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="1052.2" y="40" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">O(1) VISION · $0 FREE TIER</text>
+
+  <rect x="372" y="96" width="382" height="476" rx="14" fill="#38bdf8" fill-opacity="0.035" stroke="#38bdf8" stroke-opacity="0.32" stroke-dasharray="6,4" stroke-width="1.3"/>
+  <text x="563" y="117" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="700">REAL-TIME HOT CONTROL LOOP (NON_BLOCKING + SILENT)</text>
+  <rect x="36" y="134" width="290" height="154" rx="10" fill="#161b22" stroke="#2dd4bf" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="36" y="134" width="290" height="32" rx="10" fill="#2dd4bf" fill-opacity="0.14"/>
+  <rect x="36" y="156" width="290" height="10" fill="#2dd4bf" fill-opacity="0.14"/>
+  <text x="50" y="155" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Windows Desktop Surface</text>
+  <text x="314" y="154" text-anchor="end" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">1920×1080</text>
+  <text x="50" y="186" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Any browser, Electron, native Win32 app</text>
+  <text x="50" y="205" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Messy 6,000-node DOMs &amp; twin icons</text>
+  <text x="50" y="224" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• HTML5 &lt;canvas&gt;, WebGL, CapCut, Figma</text>
+  <text x="50" y="243" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Zero Accessibility / UIA tree dependency</text>
+  <text x="50" y="262" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• DPI-aware physical pixel space</text>
+  <rect x="36" y="376" width="290" height="182" rx="10" fill="#161b22" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="36" y="376" width="290" height="32" rx="10" fill="#38bdf8" fill-opacity="0.14"/>
+  <rect x="36" y="398" width="290" height="10" fill="#38bdf8" fill-opacity="0.14"/>
+  <text x="50" y="397" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">ScreenCapturer</text>
+  <text x="314" y="396" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">win_control.py</text>
+  <text x="50" y="428" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Fast mss capture (~15–25 ms, O(1))</text>
+  <text x="50" y="447" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• 0..1000 cyan grid + red click crosshair</text>
+  <text x="50" y="466" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Global + 340×340 local_diff change gate</text>
+  <text x="50" y="485" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• 1280px MEDIUM stream (264 vision tok)</text>
+  <text x="50" y="504" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Native 1920×1080 JPEG for HIGH Twin</text>
+  <text x="50" y="523" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Law of 1 Fullscreen Frame per turn</text>
+  <rect x="392" y="134" width="342" height="196" rx="10" fill="#161b22" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="392" y="134" width="342" height="32" rx="10" fill="#38bdf8" fill-opacity="0.14"/>
+  <rect x="392" y="156" width="342" height="10" fill="#38bdf8" fill-opacity="0.14"/>
+  <text x="406" y="155" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Gemini 4 Live — MEDIUM Pilot</text>
+  <text x="722" y="154" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">264 tok/frame</text>
+  <text x="406" y="186" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Persistent bidirectional WebSocket</text>
+  <text x="406" y="205" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• NON_BLOCKING + scheduling=SILENT</text>
+  <text x="406" y="224" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">  (eliminates stale-frame double clicks)</text>
+  <text x="406" y="243" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Multi-action batching: 2–5 tools/turn</text>
+  <text x="406" y="262" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Native 0..1000 coordinate grounding</text>
+  <text x="406" y="281" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Stall detector: stale_streak &amp; repeat guard</text>
+  <text x="406" y="300" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Tools: click, drag, type, scroll, key, done</text>
+  <rect x="392" y="396" width="342" height="162" rx="10" fill="#161b22" stroke="#f97316" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="392" y="396" width="342" height="32" rx="10" fill="#f97316" fill-opacity="0.14"/>
+  <rect x="392" y="418" width="342" height="10" fill="#f97316" fill-opacity="0.14"/>
+  <text x="406" y="417" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">WinExecutor (Win32 SendInput)</text>
+  <text x="722" y="416" text-anchor="end" fill="#f97316" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">Direct Kernel</text>
+  <text x="406" y="448" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Sub-ms Win32 SendInput (mouse/kbd/wheel)</text>
+  <text x="406" y="467" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Instant UTF-16 clipboard paste (&gt;80 chars)</text>
+  <text x="406" y="486" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Viewport guardrails: min-y 110 / max-y 958</text>
+  <text x="406" y="505" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">  (blocks Chrome tabs &amp; Windows taskbar)</text>
+  <text x="406" y="524" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Hardware Double-Esc KillSwitch thread</text>
+  <rect x="824" y="106" width="340" height="142" rx="10" fill="#161b22" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="824" y="106" width="340" height="32" rx="10" fill="#34d399" fill-opacity="0.14"/>
+  <rect x="824" y="128" width="340" height="10" fill="#34d399" fill-opacity="0.14"/>
+  <text x="838" y="127" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Gemini Decision 2 Multi-Probe</text>
+  <text x="1152" y="126" text-anchor="end" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">0 output tok</text>
+  <text x="838" y="158" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Parallel calibrated noul / choice / score</text>
+  <text x="838" y="177" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• OTK done() gate (rejects premature finish)</text>
+  <text x="838" y="196" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Detects spinners, popup traps, error toasts</text>
+  <text x="838" y="215" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Single forward pass, zero text decoding</text>
+  <rect x="824" y="274" width="340" height="144" rx="10" fill="#161b22" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="824" y="274" width="340" height="32" rx="10" fill="#a78bfa" fill-opacity="0.14"/>
+  <rect x="824" y="296" width="340" height="10" fill="#a78bfa" fill-opacity="0.14"/>
+  <text x="838" y="295" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Gemini 4 Live:HIGH Fresh Twin</text>
+  <text x="1152" y="294" text-anchor="end" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">1920×1080</text>
+  <text x="838" y="326" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Parallel WebSocket on same Free Tier key</text>
+  <text x="838" y="345" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Fresh 0-history context (+0.6s connect)</text>
+  <text x="838" y="364" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Reads crisp native 1080p details &amp; toasts</text>
+  <text x="838" y="383" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Structured report_advice(x, y) in ~2.2s</text>
+  <rect x="824" y="444" width="340" height="132" rx="10" fill="#161b22" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="824" y="444" width="340" height="32" rx="10" fill="#fbbf24" fill-opacity="0.14"/>
+  <rect x="824" y="466" width="340" height="10" fill="#fbbf24" fill-opacity="0.14"/>
+  <text x="838" y="465" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Auto-Compact Session Respawn</text>
+  <text x="1152" y="464" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">0.55s relay</text>
+  <text x="838" y="496" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Trigger: every 22 acts / stuck / OTK reject</text>
+  <text x="838" y="515" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Tears down aging WS -&gt; clean 0-tok session</text>
+  <text x="838" y="534" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Carries structured relay + Twin advice</text>
+  <text x="838" y="553" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Flat ~3.5k prompt context at 170+ steps</text>
+  <path d="M 181 288 L 181 372" fill="none" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#arrCyan)"/>
+  <rect x="116" y="317" width="130" height="22" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="181" y="332" text-anchor="middle" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">mss 1920×1080</text>
+  <path d="M 326 426 L 354 426 L 354 228 L 388 228" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arrCyan)"/>
+  <rect x="278" y="315" width="144" height="22" rx="6" fill="#0d1117" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="350" y="330" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10">JPEG 0..1000 (264 tok)</text>
+  <path d="M 563 330 L 563 392" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arrCyan)"/>
+  <rect x="475" y="349" width="176" height="22" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="563" y="364" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10">Batched tool_calls (2–5×)</text>
+  <path d="M 480 558 L 480 592 L 18 592 L 18 210 L 32 210" fill="none" stroke="#f97316" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+  <rect x="135" y="580" width="234" height="22" rx="6" fill="#0d1117" stroke="#f97316" stroke-opacity="0.55"/>
+  <text x="252" y="595" text-anchor="middle" fill="#f97316" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5">Win32 SendInput → OS UI state change</text>
+  <path d="M 734 172 L 820 172" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrGreen)" marker-start="url(#arrGreen)"/>
+  <text x="777" y="162" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5">done / probe</text>
+  <path d="M 734 298 L 768 298 L 768 342 L 820 342" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrPurple)" marker-start="url(#arrPurple)"/>
+  <text x="776" y="288" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9.5">on stuck</text>
+  <path d="M 994 418 L 994 440" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrAmber)"/>
+  <path d="M 824 510 L 796 510 L 796 244 L 738 244" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrAmber)"/>
+  <rect x="765" y="446" width="56" height="32" rx="5" fill="#0d1117" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text x="793" y="459" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="9" font-weight="700">0.55s</text>
+  <text x="793" y="472" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="8.5">respawn</text>
+  <rect x="36" y="616" width="1128" height="44" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="56.0" y="626" width="148.2" height="24" rx="12" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="130.1" y="642" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">O(1) 264 tok/frame</text>
+  <rect x="218.2" y="626" width="189.6" height="24" rx="12" fill="#2dd4bf" fill-opacity="0.13" stroke="#2dd4bf" stroke-opacity="0.45"/>
+  <text x="313.0" y="642" text-anchor="middle" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">100% &lt;canvas&gt; visibility</text>
+  <rect x="421.8" y="626" width="182.7" height="24" rx="12" fill="#34d399" fill-opacity="0.13" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="513.1" y="642" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">0 output tok Decision 2</text>
+  <rect x="618.5" y="626" width="251.7" height="24" rx="12" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="744.4" y="642" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">Flat ~3.5k context (Auto-Compact)</text>
+  <rect x="884.2" y="626" width="265.5" height="24" rx="12" fill="#a78bfa" fill-opacity="0.13" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="1017.0" y="642" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">Zero UIA / Accessibility dependency</text>
+</svg>

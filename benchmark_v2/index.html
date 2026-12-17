@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CU-BENCH v2.0 — Real-World Messy Computer-Use Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP HUD -->
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <div class="hud-brand">
+        <span class="hud-logo">CU</span>
+        <span class="hud-title">CU-BENCH <span class="hud-ver">v2.0</span></span>
+      </div>
+      <span class="hud-pill" id="hudSeed">SEED: ----</span>
+      <span class="hud-pill hud-pill-mode" id="hudMode">MODE: MESSY</span>
+      <span class="hud-pill hud-pill-track" id="hudTrack">HOME</span>
+    </div>
+
+    <div class="hud-center">
+      <div class="hud-metric">
+        <span class="hud-metric-label">Время</span>
+        <span class="hud-metric-val" id="hudTimer">00:00.0</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-metric-label">Шаги</span>
+        <span class="hud-metric-val" id="hudSubgoals">0 / 16</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-metric-label">Ошибки</span>
+        <span class="hud-metric-val hud-err" id="hudMistakes">0</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button class="hud-btn hud-btn-warn" id="btnSkipTrack" disabled title="Пропустить текущий трек с разбором причины">Пропустить трек</button>
+      <button class="hud-btn" id="btnReset" title="Вернуться на стартовый экран и сбросить прогресс">Сброс</button>
+    </div>
+  </header>
+
+  <!-- MISSION STRIP (visible during tracks) -->
+  <section class="mission-strip hidden" id="missionStrip">
+    <div class="mission-text" id="missionText"></div>
+    <div class="mission-checklist" id="missionChecklist"></div>
+  </section>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="workspace" id="workspace">
+    <!-- HOME SCREEN -->
+    <section class="home-screen" id="homeScreen">
+      <div class="home-card">
+        <div class="home-badge">REAL-WORLD COMPUTER-USE BENCHMARK</div>
+        <h1 class="home-title">CU-BENCH v2.0 — Real-World Suite</h1>
+        <p class="home-sub">
+          4 процедурных «боевых» веб-приложения с реальным визуальным и DOM-шумом:
+          Почта + Канбан, Маркетплейс с рекламой, Canvas-студия (ноль UIA-нод внутри холста) и CRM-таблица на 50 строк.
+        </p>
+
+        <div class="home-controls">
+          <label class="home-field">
+            <span>Seed (воспроизводимость)</span>
+            <div class="home-seed-row">
+              <input type="text" id="seedInput" maxlength="12" value="RW2026" />
+              <button class="btn-secondary" id="btnRandSeed" type="button">Случайный</button>
+            </div>
+          </label>
+          <label class="home-field">
+            <span>Среда под капотом</span>
+            <div class="mode-toggle" id="modeToggle">
+              <button type="button" class="mode-opt active" data-mode="messy">MESSY (Реальный сайт)</button>
+              <button type="button" class="mode-opt" data-mode="clean">CLEAN (Чистый DOM)</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn-primary btn-lg" id="btnStartAll" type="button">Запустить все 4 трека</button>
+        </div>
+
+        <div class="track-grid">
+          <div class="track-preview">
+            <div class="tp-num">Трек 1</div>
+            <div class="tp-title">Офисный ад (Почта + Канбан)</div>
+            <div class="tp-desc">Найти письмо клиента среди спама, перетащить карточку на доске, обновить бюджет/приоритет и ответить с кодом.</div>
+            <button class="btn-outline tp-run" data-track="1" type="button">Запустить Трек 1</button>
+          </div>
+          <div class="track-preview">
+            <div class="tp-num">Трек 2</div>
+            <div class="tp-title">Маркетплейс с шумом</div>
+            <div class="tp-desc">Закрыть куки и чат, отфильтровать 60 товаров, обойти рекламные ловушки, выбрать вариант и оплатить с промокодом.</div>
+            <button class="btn-outline tp-run" data-track="2" type="button">Запустить Трек 2</button>
+          </div>
+          <div class="track-preview">
+            <div class="tp-num">Трек 3</div>
+            <div class="tp-title">Canvas-студия (CapCut / Figma)</div>
+            <div class="tp-desc">Настоящий HTML5 &lt;canvas&gt;: перетащить слой в зону, выделить рамкой мусор и удалить, обрезать клип на таймлайне, экспортировать.</div>
+            <button class="btn-outline tp-run" data-track="3" type="button">Запустить Трек 3</button>
+          </div>
+          <div class="track-preview">
+            <div class="tp-num">Трек 4</div>
+            <div class="tp-title">Грязная CRM-таблица</div>
+            <div class="tp-desc">50 строк с липкой шапкой и кнопками-близнецами: поправить статус, удалить дубликат, отфильтровать просроченных и сдать отчёт.</div>
+            <button class="btn-outline tp-run" data-track="4" type="button">Запустить Трек 4</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE TRACK STAGE CONTAINER -->
+    <section class="track-host hidden" id="trackHost"></section>
+
+    <!-- SUMMARY SCREEN -->
+    <section class="summary-screen hidden" id="summaryScreen">
+      <div class="summary-card">
+        <div class="summary-status" id="sumStatus">COMPLETED</div>
+        <h2 class="summary-score" id="sumScore">Результат: 0 / 100</h2>
+        <div class="summary-meta" id="sumMeta"></div>
+
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Трек</th>
+              <th>Статус</th>
+              <th>Подцели</th>
+              <th>Время</th>
+              <th>Ошибки</th>
+            </tr>
+          </thead>
+          <tbody id="sumTableBody"></tbody>
+        </table>
+
+        <div class="summary-skips hidden" id="sumSkips">
+          <h3>Разбор пропущенных треков</h3>
+          <div id="sumSkipsList"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn-primary" id="btnCopyMd" type="button">Скопировать Markdown</button>
+          <button class="btn-secondary" id="btnCopyJson" type="button">Скопировать JSON</button>
+          <button class="btn-outline" id="btnRunAgain" type="button">Пройти заново</button>
+        </div>
+        <div class="copy-hint" id="copyHint"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL TOAST -->
+  <div class="global-toast hidden" id="globalToast"></div>
+
+  <!-- SKIP MODAL (outside trackHost so clicks don't count as mistakes) -->
+  <div class="modal-backdrop hidden" id="skipModal">
+    <div class="modal-box">
+      <h3>Пропустить текущий трек</h3>
+      <p class="modal-sub">Таймер поставлен на паузу. Опиши честно, что ты видел(а), что пытался(ась) сделать и почему застрял(а):</p>
+      <textarea id="skipReasonInput" rows="4" placeholder="Например: не смог перетащить клип на таймлайне, курсор промахивался мимо правого маркера..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnCancelSkip" type="button">Отмена</button>
+        <button class="btn-warn" id="btnConfirmSkip" type="button">Подтвердить пропуск</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REALISTIC DOM BLOAT MOUNT (populated only in MESSY mode) -->
+  <div id="domNoiseMount" aria-hidden="false"></div>
+
+  <script src="core.js"></script>
+  <script src="track1_office.js"></script>
+  <script src="track2_market.js"></script>
+  <script src="track3_studio.js"></script>
+  <script src="track4_crm.js"></script>
+</body>
+</html>

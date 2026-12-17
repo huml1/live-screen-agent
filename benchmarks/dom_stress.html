@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM-STRESS-BENCH</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+      --purple: #bc8cff;
+      --cyan: #00e5ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: #11161f;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      display: inline-block;
+    }
+    .metrics-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill strong {
+      color: var(--text);
+      margin-left: 4px;
+    }
+    .pill.accent strong { color: var(--accent); }
+    .pill.green strong { color: var(--green); }
+    .pill.cyan strong { color: var(--cyan); }
+    .safe-zone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #bench-safe-click-btn {
+      background: #1f6feb;
+      color: #ffffff;
+      border: 1px solid #388bfd;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #bench-safe-click-btn:hover { background: #388bfd; }
+    #bench-safe-click-btn:active { background: #1158c7; }
+    .main-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .canvas-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .canvas-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .canvas-head b { color: var(--cyan); }
+    #stress-canvas {
+      display: block;
+      width: 1120px;
+      height: 420px;
+      max-width: 100%;
+      background: #0b1220;
+      border: 2px solid #00e5ff;
+      border-radius: 4px;
+      cursor: crosshair;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .toolbar input[type="text"], .toolbar select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+    .toolbar button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-title { font-weight: 600; color: var(--text); font-size: 12px; }
+    .card-sub { color: var(--muted); font-size: 11px; }
+    .card-actions { display: flex; gap: 4px; margin-top: 2px; }
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .b-ok { background: rgba(63,185,80,0.14); color: var(--green); border-color: rgba(63,185,80,0.35); }
+    .b-warn { background: rgba(210,153,34,0.14); color: var(--amber); border-color: rgba(210,153,34,0.35); }
+    .b-err { background: rgba(248,81,73,0.14); color: var(--red); border-color: rgba(248,81,73,0.35); }
+    .b-info { background: rgba(88,166,255,0.14); color: var(--accent); border-color: rgba(88,166,255,0.35); }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #21262d;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #131922;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td input[type="text"] {
+      width: 90px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="bench-topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span id="brand-title">DOM-STRESS-BENCH</span>
+    </div>
+    <div class="metrics-bar" id="metrics-bar">
+      <span class="pill accent">DOM Nodes:<strong id="stat-dom">0</strong></span>
+      <span class="pill">Interactive:<strong id="stat-interactive">0</strong></span>
+      <span class="pill cyan">Canvas Controls:<strong id="stat-canvas">0</strong></span>
+      <span class="pill green">Safe Clicks:<strong id="stat-clicks">0</strong></span>
+    </div>
+    <div class="safe-zone">
+      <button id="bench-safe-click-btn" type="button" aria-label="Bench Safe Click Target">Bench Safe Click</button>
+    </div>
+  </header>
+
+  <main class="main-wrap" id="enterprise-root"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawNodes = parseInt(params.get("nodes") || "500", 10);
+      const requestedNodes = Number.isFinite(rawNodes) ? Math.max(60, Math.min(12000, rawNodes)) : 500;
+      const canvasEnabled = params.get("canvas") === "1" || params.get("canvas") === "true";
+
+      const rng = mulberry32(20261217 ^ (requestedNodes * 131));
+      const root = document.getElementById("enterprise-root");
+      const safeBtn = document.getElementById("bench-safe-click-btn");
+      const statClicks = document.getElementById("stat-clicks");
+      let safeClickCount = 0;
+
+      safeBtn.addEventListener("click", function () {
+        safeClickCount += 1;
+        statClicks.textContent = String(safeClickCount);
+      });
+
+      // 12 interactive canvas controls — labels exist ONLY as painted pixels inside <canvas>, NEVER in HTML DOM.
+      const CANVAS_W = 1120;
+      const CANVAS_H = 420;
+      const canvasControls = [
+        // 4 Action Buttons (top row)
+        { id: "btn_export", kind: "button", label: "EXPORT 4K", x: 32, y: 28, w: 230, h: 64, color: "#2563eb", border: "#93c5fd", active: false },
+        { id: "btn_lut", kind: "button", label: "APPLY LUT", x: 300, y: 28, w: 230, h: 64, color: "#059669", border: "#6ee7b7", active: false },
+        { id: "btn_split", kind: "button", label: "SPLIT CLIP", x: 568, y: 28, w: 230, h: 64, color: "#d97706", border: "#fcd34d", active: false },
+        { id: "btn_sync", kind: "button", label: "AUTO SYNC", x: 836, y: 28, w: 252, h: 64, color: "#7c3aed", border: "#c4b5fd", active: false },
+        // 4 Sliders (middle row)
+        { id: "sld_exp", kind: "slider", label: "EXPOSURE 72%", base: "EXPOSURE", value: 72, x: 32, y: 142, w: 230, h: 72, color: "#38bdf8" },
+        { id: "sld_con", kind: "slider", label: "CONTRAST 58%", base: "CONTRAST", value: 58, x: 300, y: 142, w: 230, h: 72, color: "#34d399" },
+        { id: "sld_sat", kind: "slider", label: "SATURATION 84%", base: "SATURATION", value: 84, x: 568, y: 142, w: 230, h: 72, color: "#fbbf24" },
+        { id: "sld_shp", kind: "slider", label: "SHARPNESS 40%", base: "SHARPNESS", value: 40, x: 836, y: 142, w: 252, h: 72, color: "#f472b6" },
+        // 4 Draggable Workspace Pins (bottom row)
+        { id: "pin_a", kind: "pin", label: "PIN ALPHA-01", x: 32, y: 274, w: 230, h: 108, color: "#ef4444", border: "#fca5a5" },
+        { id: "pin_b", kind: "pin", label: "PIN BETA-02", x: 300, y: 274, w: 230, h: 108, color: "#06b6d4", border: "#67e8f9" },
+        { id: "pin_c", kind: "pin", label: "PIN GAMMA-03", x: 568, y: 274, w: 230, h: 108, color: "#10b981", border: "#6ee7b7" },
+        { id: "pin_d", kind: "pin", label: "PIN DELTA-04", x: 836, y: 274, w: 252, h: 108, color: "#f59e0b", border: "#fde68a" }
+      ];
+
+      let canvasClicks = 0;
+
+      function mountCanvasWorkspace() {
+        const panel = document.createElement("section");
+        panel.className = "canvas-panel";
+        panel.id = "canvas-workspace-section";
+
+        const head = document.createElement("div");
+        head.className = "canvas-head";
+        const left = document.createElement("span");
+        left.innerHTML = "<b>HTML5 &lt;canvas&gt; Studio Surface</b> (zero DOM/UIA child nodes inside canvas)";
+        const right = document.createElement("span");
+        right.textContent = "1120x420 | 12 painted controls";
+        head.appendChild(left);
+        head.appendChild(right);
+
+        const canvas = document.createElement("canvas");
+        canvas.id = "stress-canvas";
+        canvas.width = CANVAS_W;
+        canvas.height = CANVAS_H;
+
+        panel.appendChild(head);
+        panel.appendChild(canvas);
+        root.appendChild(panel);
+
+        const ctx = canvas.getContext("2d");
+
+        function drawCanvas() {
+          ctx.fillStyle = "#0b1220";
+          ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+          // Subtle drafting grid
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+          ctx.lineWidth = 1;
+          for (let gx = 40; gx < CANVAS_W; gx += 40) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, CANVAS_H);
+            ctx.stroke();
+          }
+          for (let gy = 40; gy < CANVAS_H; gy += 40) {
+            ctx.beginPath();
+            ctx.moveTo(0, gy);
+            ctx.lineTo(CANVAS_W, gy);
+            ctx.stroke();
+          }
+
+          for (const ctrl of canvasControls) {
+            if (ctrl.kind === "button") {
+              ctx.fillStyle = ctrl.active ? "#ffffff" : ctrl.color;
+              ctx.fillRect(ctrl.x, ctrl.y, ctrl.w, ctrl.h);
+              ctx.strokeStyle = ctrl.border;
+              ctx.lineWidth = 2.5;
+              ctx.strokeRect(ctrl.x + 1, ctrl.y + 1, ctrl.w - 2, ctrl.h - 2);
+
+              ctx.fillStyle = ctrl.active ? "#0f172a" : "#ffffff";
+              ctx.font = "700 18px Segoe UI, sans-serif";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText(ctrl.label, ctrl.x + ctrl.w / 2, ctrl.y + ctrl.h / 2);
+            } else if (ctrl.kind === "slider") {
+              ctx.fillStyle = "#162033";
+              ctx.fillRect(ctrl.x, ctrl.y, ctrl.w, ctrl.h);
+              ctx.strokeStyle = ctrl.color;
+              ctx.lineWidth = 2;
+              ctx.strokeRect(ctrl.x + 1, ctrl.y + 1, ctrl.w - 2, ctrl.h - 2);
+
+              ctx.fillStyle = "#f1f5f9";
+              ctx.font = "700 14px Consolas, monospace";
+              ctx.textAlign = "left";
+              ctx.textBaseline = "top";
+              ctx.fillText(ctrl.label, ctrl.x + 14, ctrl.y + 11);
+
+              const trackX = ctrl.x + 14;
+              const trackY = ctrl.y + 46;
+              const trackW = ctrl.w - 28;
+              ctx.fillStyle = "#334155";
+              ctx.fillRect(trackX, trackY - 4, trackW, 8);
+              const fillW = Math.round((ctrl.value / 100) * trackW);
+              ctx.fillStyle = ctrl.color;
+              ctx.fillRect(trackX, trackY - 4, fillW, 8);
+
+              ctx.beginPath();
+              ctx.arc(trackX + fillW, trackY, 10, 0, Math.PI * 2);
+              ctx.fillStyle = "#ffffff";
+              ctx.fill();
+              ctx.strokeStyle = ctrl.color;
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            } else if (ctrl.kind === "pin") {
+              ctx.fillStyle = "#151f30";
+              ctx.fillRect(ctrl.x, ctrl.y, ctrl.w, ctrl.h);
+              ctx.strokeStyle = ctrl.border;
+              ctx.lineWidth = 2.5;
+              ctx.strokeRect(ctrl.x + 1, ctrl.y + 1, ctrl.w - 2, ctrl.h - 2);
+
+              // Anchor pin circle
+              ctx.beginPath();
+              ctx.arc(ctrl.x + 34, ctrl.y + ctrl.h / 2, 16, 0, Math.PI * 2);
+              ctx.fillStyle = ctrl.color;
+              ctx.fill();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              ctx.fillStyle = "#f8fafc";
+              ctx.font = "700 16px Segoe UI, sans-serif";
+              ctx.textAlign = "left";
+              ctx.textBaseline = "middle";
+              ctx.fillText(ctrl.label, ctrl.x + 62, ctrl.y + ctrl.h / 2 - 10);
+
+              ctx.fillStyle = "#94a3b8";
+              ctx.font = "500 12px Consolas, monospace";
+              ctx.fillText("NODE READY", ctrl.x + 62, ctrl.y + ctrl.h / 2 + 14);
+            }
+          }
+
+          // Footer status painted inside canvas
+          ctx.fillStyle = "#64748b";
+          ctx.font = "600 12px Consolas, monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "bottom";
+          ctx.fillText("CANVAS INTERACTIONS: " + canvasClicks, CANVAS_W - 14, CANVAS_H - 8);
+        }
+
+        canvas.addEventListener("mousedown", function (ev) {
+          const rect = canvas.getBoundingClientRect();
+          const mx = ((ev.clientX - rect.left) / rect.width) * CANVAS_W;
+          const my = ((ev.clientY - rect.top) / rect.height) * CANVAS_H;
+          for (const ctrl of canvasControls) {
+            if (mx >= ctrl.x && mx <= ctrl.x + ctrl.w && my >= ctrl.y && my <= ctrl.y + ctrl.h) {
+              canvasClicks += 1;
+              if (ctrl.kind === "button") {
+                ctrl.active = !ctrl.active;
+              } else if (ctrl.kind === "slider") {
+                const trackX = ctrl.x + 14;
+                const trackW = ctrl.w - 28;
+                const pct = Math.max(0, Math.min(100, Math.round(((mx - trackX) / trackW) * 100)));
+                ctrl.value = pct;
+                ctrl.label = ctrl.base + " " + pct + "%";
+              }
+              drawCanvas();
+              break;
+            }
+          }
+        });
+
+        drawCanvas();
+      }
+
+      if (canvasEnabled) {
+        mountCanvasWorkspace();
+      }
+
+      // Deterministic enterprise DOM generator
+      const statuses = [
+        { label: "Active", cls: "b-ok" },
+        { label: "Review", cls: "b-info" },
+        { label: "Warning", cls: "b-warn" },
+        { label: "Blocked", cls: "b-err" }
+      ];
+      const teams = ["Core Platform", "Billing Ops", "Security", "Analytics", "Cloud Infra", "Growth"];
+      const regions = ["US-East", "EU-Central", "AP-South", "US-West"];
+
+      function domCount() {
+        return document.querySelectorAll("*").length;
+      }
+
+      // Toolbar (adds ~9 nodes)
+      if (domCount() + 12 < requestedNodes) {
+        const tb = document.createElement("section");
+        tb.className = "toolbar";
+        tb.innerHTML =
+          '<input type="text" placeholder="Filter accounts, IDs, owners..." aria-label="Search accounts" />' +
+          '<select aria-label="Status filter"><option>All Statuses</option><option>Active</option><option>Blocked</option></select>' +
+          '<button type="button">Refresh</button>' +
+          '<button type="button">Export CSV</button>' +
+          '<button type="button">Bulk Edit</button>';
+        root.appendChild(tb);
+      }
+
+      // Enterprise Cards Grid (duplicate icon buttons simulate real SaaS UIA twin-element friction)
+      const desiredCards = requestedNodes <= 150 ? 2 : requestedNodes <= 600 ? 4 : 8;
+      if (domCount() + 25 < requestedNodes) {
+        const grid = document.createElement("section");
+        grid.className = "cards-grid";
+        for (let i = 0; i < desiredCards; i++) {
+          if (domCount() + 16 > requestedNodes) break;
+          const st = statuses[Math.floor(rng() * statuses.length)];
+          const tm = teams[Math.floor(rng() * teams.length)];
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML =
+            '<div class="card-top">' +
+              '<span class="card-title">Workspace #' + (101 + i) + "</span>" +
+              '<span class="badge ' + st.cls + '">' + st.label + "</span>" +
+            "</div>" +
+            '<div class="card-sub">' + tm + " &bull; SLA " + (95 + (i % 5)) + ".4%</div>" +
+            '<div class="card-actions">' +
+              '<button type="button" class="icon-btn">Edit</button>' +
+              '<button type="button" class="icon-btn">Copy</button>' +
+              '<button type="button" class="icon-btn">Pin</button>' +
+              '<button type="button" class="icon-btn">Delete</button>' +
+            "</div>";
+          grid.appendChild(card);
+        }
+        root.appendChild(grid);
+      }
+
+      // Dense Enterprise CRM Table (each row adds ~16 realistic DOM nodes: tr, 7 tds, checkbox, spans, badge, input, 3 duplicate buttons)
+      const tableWrap = document.createElement("section");
+      tableWrap.className = "table-wrap";
+      const table = document.createElement("table");
+      table.innerHTML =
+        "<thead><tr>" +
+        "<th>Sel</th><th>ID</th><th>Account</th><th>Team / Region</th><th>Status</th><th>Quota</th><th>Actions</th>" +
+        "</tr></thead>";
+      const tbody = document.createElement("tbody");
+      table.appendChild(tbody);
+      tableWrap.appendChild(table);
+      root.appendChild(tableWrap);
+
+      const NODES_PER_ROW = 19;
+      const frag = document.createDocumentFragment();
+      let currentEstimated = domCount();
+      let rowIdx = 0;
+
+      while (currentEstimated + NODES_PER_ROW <= requestedNodes) {
+        rowIdx += 1;
+        const st = statuses[Math.floor(rng() * statuses.length)];
+        const tm = teams[Math.floor(rng() * teams.length)];
+        const rg = regions[Math.floor(rng() * regions.length)];
+        const quota = Math.floor(10 + rng() * 990);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td><input type="checkbox" aria-label="Select row ' + rowIdx + '" /></td>' +
+          "<td><span>ENT-" + String(1000 + rowIdx) + "</span></td>" +
+          "<td><div><span>Org Unit " + rowIdx + "</span></div></td>" +
+          "<td><span>" + tm + "</span> <span>(" + rg + ")</span></td>" +
+          '<td><span class="badge ' + st.cls + '">' + st.label + "</span></td>" +
+          '<td><input type="text" value="' + quota + '" aria-label="Quota ' + rowIdx + '" /></td>' +
+          '<td><button type="button" class="icon-btn">Edit</button> <button type="button" class="icon-btn">Copy</button> <button type="button" class="icon-btn">Delete</button></td>';
+        frag.appendChild(tr);
+        currentEstimated += NODES_PER_ROW;
+      }
+      tbody.appendChild(frag);
+
+      // Fine-tune exact DOM node count with compact metadata badges so actual count matches requestedNodes closely
+      let remaining = requestedNodes - domCount();
+      if (remaining > 1) {
+        const tagRow = document.createElement("div");
+        tagRow.className = "tag-row";
+        remaining -= 1;
+        for (let k = 0; k < remaining; k++) {
+          const sp = document.createElement("span");
+          sp.className = "badge b-info";
+          sp.textContent = "tag-" + (k + 1);
+          tagRow.appendChild(sp);
+        }
+        tableWrap.appendChild(tagRow);
+      }
+
+      const finalDomCount = domCount();
+      const interactiveCount = document.querySelectorAll("button, input, select, textarea, a, [role='button']").length;
+      document.getElementById("stat-dom").textContent = String(finalDomCount);
+      document.getElementById("stat-interactive").textContent = String(interactiveCount);
+      document.getElementById("stat-canvas").textContent = String(canvasEnabled ? canvasControls.length : 0);
+      document.title =
+        "DOM-STRESS-BENCH [nodes=" + finalDomCount + " canvas=" + (canvasEnabled ? 1 : 0) + "]";
+
+      window.__DOM_STRESS_META__ = {
+        requestedNodes: requestedNodes,
+        actualDomNodes: finalDomCount,
+        interactiveNodes: interactiveCount,
+        canvasEnabled: canvasEnabled,
+        canvasWidth: CANVAS_W,
+        canvasHeight: CANVAS_H,
+        canvasTargets: canvasEnabled
+          ? canvasControls.map(function (c) {
+              return {
+                id: c.id,
+                kind: c.kind,
+                label: c.label,
+                nx: +(c.x / CANVAS_W).toFixed(4),
+                ny: +(c.y / CANVAS_H).toFixed(4),
+                nw: +(c.w / CANVAS_W).toFixed(4),
+                nh: +(c.h / CANVAS_H).toFixed(4)
+              };
+            })
+          : []
+      };
+    })();
+  </script>
+</body>
+</html>
